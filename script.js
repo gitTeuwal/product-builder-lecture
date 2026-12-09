@@ -1,7 +1,29 @@
 const result = document.getElementById("result");
 const historyList = document.getElementById("history-list");
 const clearButton = document.getElementById("clear-button");
+const themeToggle = document.getElementById("theme-toggle");
 const history = [];
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  const label = isDark ? "화이트 모드로 전환" : "다크 모드로 전환";
+
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+}
+
+const savedTheme = localStorage.getItem("lotto-theme");
+setTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(nextTheme);
+  localStorage.setItem("lotto-theme", nextTheme);
+});
 
 function colorFor(number) {
   if (number <= 10) return "yellow";
