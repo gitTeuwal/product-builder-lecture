@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>오늘의 로또 번호 | 행운 번호 추첨</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="오늘의 로또 홈">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          오늘의 로또
+        </a>
+        <span class="top-note">가볍게 즐기는 행운 번호</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>나만의 행운 번호
+        </div>
+        <h1 id="page-title">오늘의 번호를<br />추첨해 보세요</h1>
+        <p class="subtitle">
+          1부터 45까지, 행운의 숫자 6개를 뽑아드려요.<br />버튼을 눌러 새로운
+          조합을 만들어 보세요.
+        </p>
+      </section>
+
+      <section class="draw-card" aria-labelledby="result-heading">
+        <h2 class="result-heading" id="result-heading">행운의 로또 번호</h2>
+        <div
+          class="balls"
+          id="result"
+          aria-live="polite"
+          aria-label="아직 추첨 전입니다"
+        >
+          <span class="ball ball-yellow">?</span>
+          <span class="ball ball-blue">?</span>
+          <span class="ball ball-red">?</span>
+          <span class="ball ball-gray">?</span>
+          <span class="ball ball-green">?</span>
+          <span class="ball ball-yellow">?</span>
+        </div>
+        <button class="draw-button" id="draw-button" type="button">
+          <span aria-hidden="true">↻</span>
+          번호 추첨하기
+        </button>
+        <p class="hint">매번 새로운 6개의 숫자를 무작위로 뽑아요</p>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-heading">
+        <div class="history-header">
+          <h2 id="history-heading">추첨 기록</h2>
+          <button class="clear-button" id="clear-button" type="button" hidden>
+            기록 지우기
+          </button>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="empty-history">
+            아직 추첨 기록이 없어요. 첫 번호를 뽑아보세요!
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        이 페이지에서 생성한 번호는 무작위 조합이며 당첨을 보장하지 않습니다.<br />로또
+        구매는 건전한 범위에서 즐겨주세요.
+      </footer>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
