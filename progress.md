@@ -15,6 +15,17 @@
 - 카메라 권한 및 모델 로딩 오류를 사용자에게 안내합니다.
 - 선택한 사진은 브라우저에서 처리하며 서버로 전송하지 않습니다.
 
+## 참고 사이트 및 주소
+
+- Teachable Machine 학습 모델: https://teachablemachine.withgoogle.com/models/d-tDOFFA1/
+- Teachable Machine Image 라이브러리 문서: https://github.com/googlecreativelab/teachablemachine-community/tree/master/libraries/image
+- TensorFlow.js CDN: https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js
+- Teachable Machine Image 라이브러리 CDN: https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js
+- GitHub 저장소: https://github.com/gitTeuwal/product-builder-lecture
+- GitHub Pages 홈페이지: https://gitteuwal.github.io/product-builder-lecture/
+- 동물상 테스트 페이지: https://gitteuwal.github.io/product-builder-lecture/animal-test.html
+- 배포 워크플로 실행 기록: https://github.com/gitTeuwal/product-builder-lecture/actions/runs/48260838218
+
 ## 검증 및 배포
 
 - 인라인 JavaScript 문법 검사 통과
