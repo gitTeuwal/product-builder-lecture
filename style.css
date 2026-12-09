@@ -468,6 +468,30 @@ h1 {
   margin-top: 2px;
 }
 
+.comments-section {
+  margin-top: 36px;
+}
+
+.comments-section h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.comments-section noscript {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.comments-section a {
+  color: var(--accent);
+}
+
 footer {
   margin-top: 36px;
   color: var(--footer-color);

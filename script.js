@@ -93,3 +93,15 @@ clearButton.addEventListener("click", () => {
   history.length = 0;
   renderHistory();
 });
+
+window.disqus_config = function () {
+  this.page.url = "https://gitteuwal.github.io/product-builder-lecture/";
+  this.page.identifier = "product-builder-lecture-home";
+};
+
+(function () {
+  const script = document.createElement("script");
+  script.src = "https://productbuilder-o6ksqhanaw.disqus.com/embed.js";
+  script.setAttribute("data-timestamp", String(Date.now()));
+  (document.head || document.body).appendChild(script);
+})();
