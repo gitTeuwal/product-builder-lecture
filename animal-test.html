@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8f1" />
+    <meta
+      name="description"
+      content="사진이나 웹캠으로 강아지상인지 고양이상인지 알아보세요."
+    />
+    <title>나는 무슨 동물상? | 강아지상 · 고양이상 테스트</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #342d29;
+        --muted: #82766f;
+        --accent: #f27b52;
+        --accent-dark: #d95f39;
+        --surface: #fff;
+        --line: #f0e5dc;
+        --page: #fff8f1;
+        --soft: #fff0e4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 50% -18%, #ffe1c9 0, transparent 48%),
+          var(--page);
+        color: var(--ink);
+        font-family:
+          Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button,
+      .upload-button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .page {
+        width: min(100% - 32px, 720px);
+        margin: 0 auto;
+        padding: 28px 0 48px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 54px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--accent);
+        color: white;
+        font-size: 19px;
+      }
+
+      .top-note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .hero {
+        margin: 0 auto 30px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        border: 1px solid #ffdfc8;
+        border-radius: 999px;
+        background: #fff3e9;
+        color: #b95b38;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      h1 {
+        margin: 17px 0 12px;
+        font-size: clamp(32px, 7vw, 48px);
+        letter-spacing: -2px;
+        line-height: 1.16;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .test-card {
+        padding: 24px;
+        border: 1px solid rgba(240, 229, 220, 0.9);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: 0 20px 60px rgba(107, 70, 43, 0.09);
+      }
+
+      .mode-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .action-button,
+      .upload-button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 750;
+        transition:
+          transform 150ms ease,
+          border-color 150ms ease,
+          background 150ms ease;
+      }
+
+      .action-button:hover,
+      .upload-button:hover {
+        transform: translateY(-1px);
+        border-color: #f4b99e;
+        background: #fffaf6;
+      }
+
+      .action-button:focus-visible,
+      .upload-button:focus-within {
+        outline: 3px solid #ffc8ad;
+        outline-offset: 2px;
+      }
+
+      .action-button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+
+      .action-button.primary:hover {
+        border-color: var(--accent-dark);
+        background: var(--accent-dark);
+      }
+
+      .action-button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+        transform: none;
+      }
+
+      #image-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .preview {
+        position: relative;
+        display: grid;
+        min-height: 300px;
+        overflow: hidden;
+        place-items: center;
+        border: 1px dashed #ead9cc;
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 50% 48%, #fff 0, transparent 58%),
+          #fffaf6;
+      }
+
+      .preview-placeholder {
+        padding: 30px 18px;
+        color: #a29388;
+        text-align: center;
+      }
+
+      .preview-icon {
+        display: block;
+        margin-bottom: 11px;
+        font-size: 43px;
+      }
+
+      .preview-placeholder strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #665950;
+        font-size: 15px;
+      }
+
+      .preview-placeholder span {
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .preview img,
+      .preview canvas {
+        display: block;
+        width: 100%;
+        max-height: 480px;
+        object-fit: contain;
+      }
+
+      .preview canvas {
+        height: auto;
+      }
+
+      .status {
+        min-height: 24px;
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .status[data-state="error"] {
+        color: #b43e31;
+      }
+
+      .result-card {
+        margin-top: 20px;
+        padding: 21px;
+        border-radius: 17px;
+        background: var(--soft);
+      }
+
+      .result-card[hidden] {
+        display: none;
+      }
+
+      .result-caption {
+        margin: 0 0 5px;
+        color: #946e5d;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .result-title {
+        margin: 0 0 17px;
+        color: #9c4a2d;
+        font-size: 26px;
+        letter-spacing: -0.8px;
+        text-align: center;
+      }
+
+      .prediction-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .prediction {
+        display: grid;
+        grid-template-columns: minmax(75px, auto) 1fr 44px;
+        align-items: center;
+        gap: 10px;
+        color: #65564f;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .meter {
+        height: 9px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #fff;
+      }
+
+      .meter-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        transition: width 350ms ease;
+      }
+
+      .prediction:nth-child(2) .meter-fill {
+        background: #8d78d4;
+      }
+
+      .prediction-value {
+        color: #735f54;
+        text-align: right;
+      }
+
+      .note {
+        margin: 19px 0 0;
+        color: #a29388;
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          width: min(100% - 24px, 720px);
+          padding-top: 18px;
+        }
+
+        .topbar {
+          margin-bottom: 40px;
+        }
+
+        .top-note {
+          font-size: 11px;
+        }
+
+        .test-card {
+          padding: 16px;
+          border-radius: 20px;
+        }
+
+        .preview {
+          min-height: 245px;
+        }
+
+        .action-button,
+        .upload-button {
+          padding-right: 9px;
+          padding-left: 9px;
+          font-size: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">🐾</span>
+          오늘의 동물상
+        </a>
+        <span class="top-note">재미로 보는 AI 테스트</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>나의 얼굴 동물상</div>
+        <h1 id="page-title">나는 강아지상일까,<br />고양이상일까?</h1>
+        <p class="subtitle">
+          사진을 올리거나 카메라를 켜서<br />
+          나와 닮은 동물상을 확인해 보세요.
+        </p>
+      </section>
+
+      <section class="test-card" aria-label="동물상 테스트">
+        <div class="mode-actions">
+          <button class="action-button primary" id="camera-button" type="button">
+            <span aria-hidden="true">◉</span> 카메라로 테스트
+          </button>
+          <label class="upload-button" for="image-input">
+            <span aria-hidden="true">↑</span> 사진 업로드
+          </label>
+          <input id="image-input" type="file" accept="image/*" />
+        </div>
+
+        <div class="preview" id="preview" aria-label="테스트 이미지">
+          <div class="preview-placeholder" id="placeholder">
+            <span class="preview-icon" aria-hidden="true">🐶 🐱</span>
+            <strong>얼굴이 잘 보이는 사진을 준비해 주세요</strong>
+            <span>사진은 브라우저에서만 분석돼요.</span>
+          </div>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">
+          테스트 방법을 선택해 주세요.
+        </p>
+
+        <section class="result-card" id="result-card" aria-live="polite" hidden>
+          <p class="result-caption">AI가 찾은 나의 동물상</p>
+          <h2 class="result-title" id="result-title"></h2>
+          <div class="prediction-list" id="prediction-list"></div>
+        </section>
+      </section>
+
+      <p class="note">
+        결과는 AI 모델의 예측이며 실제 성격이나 외모를 판단하지 않아요.
+        사진은 서버로 전송되지 않습니다.
+      </p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script>
+      const MODEL_URL = "https://teachablemachine.withgoogle.com/models/d-tDOFFA1/";
+      const modelUrl = MODEL_URL + "model.json";
+      const metadataUrl = MODEL_URL + "metadata.json";
+      const cameraButton = document.getElementById("camera-button");
+      const imageInput = document.getElementById("image-input");
+      const preview = document.getElementById("preview");
+      const placeholder = document.getElementById("placeholder");
+      const status = document.getElementById("status");
+      const resultCard = document.getElementById("result-card");
+      const resultTitle = document.getElementById("result-title");
+      const predictionList = document.getElementById("prediction-list");
+
+      let model;
+      let modelPromise;
+      let webcam;
+      let cameraRunning = false;
+      let selectedImageUrl;
+      let predictionInProgress = false;
+
+      function setStatus(message, isError) {
+        status.textContent = message;
+        status.dataset.state = isError ? "error" : "info";
+      }
+
+      async function loadModel() {
+        if (!window.tmImage) {
+          throw new Error("AI 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");
+        }
+        if (!modelPromise) {
+          modelPromise = window.tmImage.load(modelUrl, metadataUrl);
+        }
+        try {
+          model = await modelPromise;
+          return model;
+        } catch (error) {
+          modelPromise = undefined;
+          throw error;
+        }
+      }
+
+      function showPredictions(predictions) {
+        const sorted = [...predictions].sort(
+          (first, second) => second.probability - first.probability,
+        );
+        const winner = sorted[0];
+        resultTitle.textContent = winner.className + "상!";
+        predictionList.replaceChildren();
+
+        sorted.forEach((prediction) => {
+          const row = document.createElement("div");
+          row.className = "prediction";
+
+          const label = document.createElement("span");
+          label.textContent = prediction.className;
+
+          const meter = document.createElement("div");
+          meter.className = "meter";
+          meter.setAttribute("role", "meter");
+          meter.setAttribute("aria-label", prediction.className + " 확률");
+          meter.setAttribute("aria-valuemin", "0");
+          meter.setAttribute("aria-valuemax", "100");
+          meter.setAttribute(
+            "aria-valuenow",
+            String(Math.round(prediction.probability * 100)),
+          );
+
+          const fill = document.createElement("div");
+          fill.className = "meter-fill";
+          fill.style.width = Math.round(prediction.probability * 100) + "%";
+          meter.append(fill);
+
+          const value = document.createElement("span");
+          value.className = "prediction-value";
+          value.textContent = Math.round(prediction.probability * 100) + "%";
+
+          row.append(label, meter, value);
+          predictionList.append(row);
+        });
+
+        resultCard.hidden = false;
+      }
+
+      async function predict(source) {
+        try {
+          setStatus("AI가 동물상을 분석하고 있어요...");
+          const loadedModel = await loadModel();
+          const predictions = await loadedModel.predict(source);
+          showPredictions(predictions);
+          setStatus("분석이 끝났어요! 다른 사진으로도 테스트해 보세요.");
+        } catch (error) {
+          console.error("동물상 분석에 실패했습니다.", error);
+          setStatus(
+            "모델을 불러오거나 분석하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+            true,
+          );
+        }
+      }
+
+      function stopCamera() {
+        cameraRunning = false;
+        if (webcam) {
+          webcam.stop();
+          webcam = undefined;
+        }
+      }
+
+      async function runCameraLoop() {
+        if (!cameraRunning || !webcam || predictionInProgress) {
+          if (cameraRunning) window.requestAnimationFrame(runCameraLoop);
+          return;
+        }
+
+        webcam.update();
+        predictionInProgress = true;
+        try {
+          const predictions = await model.predict(webcam.canvas);
+          showPredictions(predictions);
+          setStatus("카메라 화면을 실시간으로 분석하고 있어요.");
+        } catch (error) {
+          console.error("웹캠 이미지 분석에 실패했습니다.", error);
+          setStatus("카메라 이미지를 분석하지 못했어요.", true);
+          stopCamera();
+          cameraButton.disabled = false;
+          return;
+        } finally {
+          predictionInProgress = false;
+        }
+
+        if (cameraRunning) window.requestAnimationFrame(runCameraLoop);
+      }
+
+      cameraButton.addEventListener("click", async () => {
+        stopCamera();
+        cameraButton.disabled = true;
+        resultCard.hidden = true;
+        setStatus("AI 모델과 카메라를 준비하고 있어요...");
+
+        try {
+          await loadModel();
+          webcam = new window.tmImage.Webcam(320, 240, true);
+          await webcam.setup();
+          await webcam.play();
+          placeholder.hidden = true;
+          preview.replaceChildren(webcam.canvas);
+          cameraRunning = true;
+          setStatus("카메라 화면을 분석하고 있어요.");
+          window.requestAnimationFrame(runCameraLoop);
+        } catch (error) {
+          console.error("카메라를 시작하지 못했습니다.", error);
+          stopCamera();
+          setStatus(
+            "카메라를 시작하지 못했어요. 권한을 허용하거나 사진 업로드를 이용해 주세요.",
+            true,
+          );
+        } finally {
+          cameraButton.disabled = false;
+        }
+      });
+
+      imageInput.addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          setStatus("이미지 파일을 선택해 주세요.", true);
+          imageInput.value = "";
+          return;
+        }
+
+        stopCamera();
+        resultCard.hidden = true;
+        if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+        selectedImageUrl = URL.createObjectURL(file);
+
+        const image = new Image();
+        image.alt = "선택한 테스트 사진";
+        image.onload = () => {
+          placeholder.hidden = true;
+          preview.replaceChildren(image);
+          predict(image);
+        };
+        image.onerror = () => {
+          setStatus("사진을 열지 못했어요. 다른 이미지 파일을 선택해 주세요.", true);
+          URL.revokeObjectURL(selectedImageUrl);
+          selectedImageUrl = undefined;
+        };
+        image.src = selectedImageUrl;
+      });
+    </script>
+  </body>
+</html>
