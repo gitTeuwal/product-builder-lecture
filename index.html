@@ -76,6 +76,55 @@
         </div>
       </section>
 
+      <section class="inquiry-card" aria-labelledby="inquiry-heading">
+        <div class="inquiry-intro">
+          <h2 id="inquiry-heading">제휴 문의</h2>
+          <p>
+            서비스 제휴나 협업 제안이 있으신가요?<br />
+            내용을 남겨주시면 확인 후 연락드릴게요.
+          </p>
+        </div>
+        <form
+          class="inquiry-form"
+          action="https://formspree.io/f/maejqypj"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="오늘의 로또 제휴 문의" />
+          <div class="form-field">
+            <label for="partner-name">이름</label>
+            <input
+              id="partner-name"
+              type="text"
+              name="name"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="partner-email">이메일</label>
+            <input
+              id="partner-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="partner-message">문의 내용</label>
+            <textarea
+              id="partner-message"
+              name="message"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <button class="draw-button inquiry-submit" type="submit">
+            문의 보내기
+          </button>
+        </form>
+      </section>
+
       <footer>
         이 페이지에서 생성한 번호는 무작위 조합이며 당첨을 보장하지 않습니다.<br />로또
         구매는 건전한 범위에서 즐겨주세요.
