@@ -131,6 +131,35 @@ button {
   color: var(--accent);
 }
 
+.content-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  margin: -34px 0 34px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.content-nav a {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.content-nav a:hover,
+.content-nav a[aria-current="page"] {
+  background: var(--eyebrow-bg);
+  color: var(--accent);
+}
+
 .theme-toggle {
   display: grid;
   width: 38px;
@@ -400,6 +429,80 @@ h1 {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.65;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.article-card {
+  display: flex;
+  min-height: 210px;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--history-bg);
+}
+
+.article-card h3 {
+  margin: 14px 0 10px;
+  font-size: 18px;
+  letter-spacing: -0.35px;
+}
+
+.article-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.article-card a {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.article-card a:hover {
+  text-decoration: underline;
+}
+
+.reading-path {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.reading-path div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--history-bg);
+}
+
+.reading-path span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.reading-path p {
+  margin: 12px 0 0;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -799,6 +902,13 @@ footer {
   }
   .feature-grid {
     grid-template-columns: 1fr;
+  }
+  .article-grid,
+  .reading-path {
+    grid-template-columns: 1fr;
+  }
+  .content-nav {
+    margin-top: -24px;
   }
   .content-section,
   .trust-section {

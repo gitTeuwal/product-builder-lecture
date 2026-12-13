@@ -31,69 +31,64 @@
         </div>
       </header>
 
+      <nav class="content-nav" aria-label="로또 콘텐츠 메뉴">
+        <a href="guide" aria-current="page">콘텐츠 홈</a>
+        <a href="probability">확률 이해</a>
+        <a href="number-guide">번호 선택 가이드</a>
+        <a href="responsible-use">건전한 이용</a>
+        <a href="faq">자주 묻는 질문</a>
+      </nav>
+
       <section class="content-hero">
-        <p class="section-kicker">이용 안내</p>
-        <h1>로또 번호 추첨을<br />올바르게 이해하기</h1>
+        <p class="section-kicker">로또 콘텐츠 라이브러리</p>
+        <h1>번호 선택부터 건전한 이용까지,<br />한눈에 이해하기</h1>
         <p>
-          번호를 뽑는 기능의 원리와 확률을 이해하면, 추첨 결과를 당첨을 약속하는
-          정보가 아닌 참고 자료로 받아들일 수 있습니다.
+          로또를 더 잘 이해할 수 있도록 확률의 원리, 번호 선택의 관점,
+          책임 있는 이용 방법을 주제별로 정리했습니다.
         </p>
       </section>
 
-      <article class="content-card">
-        <h2>번호 추첨은 어떻게 작동하나요?</h2>
-        <p>
-          오늘의 로또는 1부터 45까지의 숫자 중 서로 다른 숫자 6개를 무작위로
-          선택합니다. 브라우저에서 JavaScript의 난수 기능을 사용해 중복 없이
-          조합을 만들고, 오름차순으로 정렬해 보여줍니다.
-        </p>
-        <p>
-          추첨 기록은 현재 화면에서만 임시로 유지됩니다. 새로고침하면 기록은
-          초기화되며, 입력한 개인정보를 서버에 저장하지 않습니다.
-        </p>
-
-        <h3>확률은 어떻게 계산되나요?</h3>
-        <p>
-          1부터 45까지의 숫자 중 순서와 관계없이 6개를 고르는 경우의 수는
-          45C6이며, 그 값은 8,145,060입니다. 따라서 한 조합이 실제 추첨의
-          6개 번호와 모두 일치할 확률은 약 1/8,145,060입니다.
-        </p>
-        <div class="notice-box">
-          과거에 나온 번호가 다음 추첨에 영향을 주지 않습니다. 같은 숫자가
-          반복될 가능성과 새로운 숫자가 나올 가능성은 각각의 추첨에서 동일한
-          확률 원리에 따릅니다.
+      <section class="content-card" aria-labelledby="library-heading">
+        <div class="section-heading">
+          <p class="section-kicker">콘텐츠 목록</p>
+          <h2 id="library-heading">관심 있는 주제를 선택하세요</h2>
+          <p>각 글은 같은 구성과 용어를 사용해, 처음 읽는 사람도 순서대로 이해할 수 있도록 작성했습니다.</p>
         </div>
-
-        <h3>번호 생성 결과를 어떻게 활용하나요?</h3>
-        <ol>
-          <li>참고용 번호 조합으로 사용합니다.</li>
-          <li>자동 선택과 수동 선택 중 원하는 방식으로 구매할 수 있습니다.</li>
-          <li>당첨을 보장하는 예측이 아니므로 구매 금액을 미리 제한합니다.</li>
-          <li>가족이나 주변 사람과의 대화에 재미 요소로 활용합니다.</li>
-        </ol>
-
-        <h3>건전한 이용을 위한 체크리스트</h3>
-        <ul>
-          <li>여유 자금 범위에서만 구매합니다.</li>
-          <li>당첨을 목표로 생활비나 빌린 돈을 사용하지 않습니다.</li>
-          <li>번호 선택에 대한 과도한 믿음을 갖지 않습니다.</li>
-          <li>구매 후에는 결과를 기다리기보다 일상 생활에 집중합니다.</li>
-        </ul>
-      </article>
-
-      <section class="content-card" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">자주 묻는 질문</h2>
-        <div class="faq-item">
-          <h3>생성된 번호가 당첨될 가능성이 더 높나요?</h3>
-          <p>아니요. 무작위로 생성된 모든 조합은 동일한 확률로 취급됩니다.</p>
+        <div class="article-grid">
+          <article class="article-card">
+            <span class="feature-number">01 · 확률</span>
+            <h3>로또 확률을 쉽게 이해하기</h3>
+            <p>45C6의 의미부터 1등 확률, 독립 시행과 과거 결과의 관계까지 설명합니다.</p>
+            <a href="probability">확률 콘텐츠 읽기 →</a>
+          </article>
+          <article class="article-card">
+            <span class="feature-number">02 · 선택</span>
+            <h3>번호 선택 가이드</h3>
+            <p>자동 선택과 수동 선택, 균형 있는 조합을 고르는 관점을 비교합니다.</p>
+            <a href="number-guide">번호 선택 가이드 읽기 →</a>
+          </article>
+          <article class="article-card">
+            <span class="feature-number">03 · 이용</span>
+            <h3>건전한 이용 방법</h3>
+            <p>예산, 시간, 감정 관리와 이용 전후 체크리스트를 제공합니다.</p>
+            <a href="responsible-use">건전한 이용 읽기 →</a>
+          </article>
+          <article class="article-card">
+            <span class="feature-number">04 · 질문</span>
+            <h3>자주 묻는 질문</h3>
+            <p>번호 추첨, 기록 보관, 당첨 확률에 대한 오해를 바로잡습니다.</p>
+            <a href="faq">FAQ 읽기 →</a>
+          </article>
         </div>
-        <div class="faq-item">
-          <h3>연속된 숫자를 뽑으면 안 되나요?</h3>
-          <p>아니요. 연속된 숫자 조합도 다른 조합과 같은 확률로 나타날 수 있습니다.</p>
-        </div>
-        <div class="faq-item">
-          <h3>기록은 어디에 저장되나요?</h3>
-          <p>현재 페이지의 메모리에서만 유지되며 서버로 전송되지 않습니다.</p>
+      </section>
+
+      <section class="content-card">
+        <h2>콘텐츠를 읽는 순서</h2>
+        <div class="reading-path">
+          <div><span>1</span><p><strong>확률 이해</strong><br />로또가 어떤 확률 원리로 작동하는지 확인합니다.</p></div>
+          <div><span>2</span><p><strong>번호 선택</strong><br />자동 또는 수동 선택의 차이를 이해합니다.</p></div>
+          <div><span>3</span><p><strong>건전한 이용</strong><br />예산과 감정을 관리하는 기준을 세웁니다.</p></div>
+          <div><span>4</span><p><strong>FAQ 확인</strong><br />자주 생기는 오해와 궁금점을 정리합니다.</p></div>
         </div>
       </section>
 
