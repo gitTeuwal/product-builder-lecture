@@ -1,9 +1,0 @@
-.git
-.github
-.wrangler
-docs
-src
-wrangler.toml
-.assetsignore
-.gitignore
-progress.md

@@ -16,6 +16,9 @@ CH LAB is a static-first online utility platform for Korean users. It provides b
 ## Technology
 
 - Static HTML
+- Reusable template package
+- Content page package
+- Node build script
 - Shared CSS
 - Vanilla JavaScript
 - Cloudflare Workers static assets
@@ -25,12 +28,20 @@ No framework, package manifest, database, or server-side application is required
 
 ## Local development
 
-The repository does not require `npm install`.
+The repository does not require third-party packages.
+
+Build generated HTML:
+
+```powershell
+npm run build
+```
+
+The source HTML files live in `packages/content/pages`. Shared Header/Footer templates live in `packages/templates`.
 
 Run a local Worker preview:
 
 ```powershell
-npx wrangler dev --local --config wrangler.toml --port 8787
+npm run dev
 ```
 
 Open `http://127.0.0.1:8787`.
@@ -38,7 +49,7 @@ Open `http://127.0.0.1:8787`.
 Validate the Worker bundle without deploying:
 
 ```powershell
-npx wrangler deploy --dry-run --config wrangler.toml
+npm run check
 ```
 
 ## Route behavior
@@ -55,6 +66,12 @@ npx wrangler deploy --dry-run --config wrangler.toml
 The repository is configured for Cloudflare Workers static assets in `wrangler.toml`.
 
 Production deployment requires explicit approval because it changes the live domain. A preview deployment should be verified before production.
+
+Build and deploy:
+
+```powershell
+npm run deploy
+```
 
 Do not deploy the Worker with a guessed Worker name or custom-domain route.
 

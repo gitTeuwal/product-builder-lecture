@@ -9,6 +9,9 @@
 - Cloudflare Workers 정적 Assets 라우터와 301 Redirect 맵을 추가했습니다.
 - `chlab.dev` 기준 canonical, robots, sitemap을 적용했습니다.
 - `docs/audit.md`, `docs/architecture.md`, `docs/roadmap.md`, ADR을 작성했습니다.
+- HTML 콘텐츠를 `packages/content/pages`로 분리하고 Header/Footer를 `packages/templates`로 패키지화했습니다.
+- `scripts/build.mjs`로 공통 레이아웃을 주입해 `dist/` 정적 페이지를 생성하도록 리팩토링했습니다.
+- `npm run build`, `npm run check`, `npm run dev`, `npm run deploy` 스크립트를 추가했습니다.
 - 로컬 Worker 라우트, 301 Redirect, 404, JavaScript 문법, 로컬 링크 검사를 통과했습니다.
 - 사용자 승인 후 `product-builder-lecture` Worker에 실제 운영 배포했습니다.
 - `chlab.dev` 공개 경로와 기존 URL 301 Redirect를 실서비스에서 검증했습니다.

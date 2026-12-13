@@ -1,0 +1,80 @@
+export const pages = [
+  {
+    source: "packages/content/pages/home.html",
+    output: "index.html",
+    header: "chlab",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/lotto.html",
+    output: "lotto.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+  {
+    source: "packages/content/pages/about.html",
+    output: "about.html",
+    header: "content",
+    footer: "content",
+  },
+  {
+    source: "packages/content/pages/privacy.html",
+    output: "privacy.html",
+    header: "content",
+    footer: "content",
+  },
+  {
+    source: "packages/content/pages/terms.html",
+    output: "terms.html",
+    header: "content",
+    footer: "content",
+  },
+  {
+    source: "packages/content/pages/contact.html",
+    output: "contact.html",
+    header: "content",
+    footer: "content",
+  },
+  {
+    source: "packages/content/pages/animal-test.html",
+    output: "animal-test.html",
+    header: "source",
+    footer: "none",
+  },
+  {
+    source: "packages/content/pages/404.html",
+    output: "404.html",
+    header: "minimal",
+    footer: "none",
+  },
+  {
+    source: "packages/content/pages/lotto-guide.html",
+    output: "lotto/guide.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+  {
+    source: "packages/content/pages/lotto-probability.html",
+    output: "lotto/probability.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+  {
+    source: "packages/content/pages/lotto-number-guide.html",
+    output: "lotto/number-guide.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+  {
+    source: "packages/content/pages/lotto-responsible-use.html",
+    output: "lotto/responsible-use.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+  {
+    source: "packages/content/pages/lotto-faq.html",
+    output: "lotto/faq.html",
+    header: "lotto",
+    footer: "lotto",
+  },
+];

@@ -2,6 +2,20 @@
 
 Audit date: 2026-12-13
 
+## Post-refactor update
+
+The Phase 0 findings are retained as the historical baseline. The repository has since added:
+
+- `package.json` scripts for build, local development, validation, and deployment
+- `packages/content/pages` for content-specific HTML sources
+- `packages/content/pages.mjs` for page-to-output mapping
+- `packages/templates` for shared Header/Footer/Layout templates
+- `scripts/build.mjs` for static HTML generation
+- `scripts/check.mjs` for generated page and local-reference validation
+- `dist/` as the generated Cloudflare Workers asset directory
+
+The project remains static-first and dependency-free. The build step now removes duplicated Header/Footer markup without introducing a framework.
+
 ## 1. Audit scope and evidence
 
 This audit uses the repository contents and the live `https://chlab.dev` deployment as the source of truth. It does not assume a framework or deployment mechanism that is not present in the repository.

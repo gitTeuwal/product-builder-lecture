@@ -16,7 +16,14 @@ The current system does not require a database or server-side application.
 
 ## 2. Source layout
 
-- `index.html`: CH LAB home page
+- `packages/content/pages/*.html`: content-specific source pages
+- `packages/content/pages.mjs`: page-to-output mapping
+- `packages/templates/header.mjs`: shared header variants
+- `packages/templates/footer.mjs`: shared footer variants
+- `packages/templates/layout.mjs`: common document layout
+- `scripts/build.mjs`: static HTML build
+- `dist/`: generated deployable assets
+- `index.html`: generated CH LAB home page
 - `chlab.css`: home-page visual system
 - `app.js`: search, category filters, favorites, recent tools, theme, and mobile menu
 - `lotto.html`: lottery tool
@@ -31,13 +38,16 @@ The current system does not require a database or server-side application.
 
 ## 3. Request flow
 
-1. A request reaches the Cloudflare Worker.
-2. The Worker normalizes a trailing slash.
-3. The Worker checks the permanent redirect map.
-4. For a clean URL, the Worker maps it to the corresponding static HTML file.
-5. The Worker fetches the asset through `env.ASSETS`.
-6. Security headers are added to the response.
-7. Missing paths return the custom 404 page with HTTP 404.
+1. `npm run build` reads content-specific HTML files.
+2. Shared Header/Footer templates are injected by the layout package.
+3. Static HTML and assets are written to `dist/`.
+4. A request reaches the Cloudflare Worker.
+5. The Worker normalizes a trailing slash.
+6. The Worker checks the permanent redirect map.
+7. For a clean URL, the Worker maps it to the corresponding static HTML file.
+8. The Worker fetches the asset through `env.ASSETS`.
+9. Security headers are added to the response.
+10. Missing paths return the custom 404 page with HTTP 404.
 
 ## 4. Routing policy
 
