@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="로또 번호 추첨의 원리, 1부터 45까지 6개 숫자 조합의 확률, 건전한 이용 방법을 설명합니다."
+    />
+    <title>로또 번호 추첨 안내 | 오늘의 로또</title>
+    <link rel="canonical" href="https://product-builder-lecture-dkm.pages.dev/guide.html" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="content-page">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="오늘의 로또 홈">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          오늘의 로또
+        </a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href="index.html">번호 추첨</a>
+          <a href="guide.html" aria-current="page">이용 안내</a>
+          <a href="about.html">소개</a>
+        </nav>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content-hero">
+        <p class="section-kicker">이용 안내</p>
+        <h1>로또 번호 추첨을<br />올바르게 이해하기</h1>
+        <p>
+          번호를 뽑는 기능의 원리와 확률을 이해하면, 추첨 결과를 당첨을 약속하는
+          정보가 아닌 참고 자료로 받아들일 수 있습니다.
+        </p>
+      </section>
+
+      <article class="content-card">
+        <h2>번호 추첨은 어떻게 작동하나요?</h2>
+        <p>
+          오늘의 로또는 1부터 45까지의 숫자 중 서로 다른 숫자 6개를 무작위로
+          선택합니다. 브라우저에서 JavaScript의 난수 기능을 사용해 중복 없이
+          조합을 만들고, 오름차순으로 정렬해 보여줍니다.
+        </p>
+        <p>
+          추첨 기록은 현재 화면에서만 임시로 유지됩니다. 새로고침하면 기록은
+          초기화되며, 입력한 개인정보를 서버에 저장하지 않습니다.
+        </p>
+
+        <h3>확률은 어떻게 계산되나요?</h3>
+        <p>
+          1부터 45까지의 숫자 중 순서와 관계없이 6개를 고르는 경우의 수는
+          45C6이며, 그 값은 8,145,060입니다. 따라서 한 조합이 실제 추첨의
+          6개 번호와 모두 일치할 확률은 약 1/8,145,060입니다.
+        </p>
+        <div class="notice-box">
+          과거에 나온 번호가 다음 추첨에 영향을 주지 않습니다. 같은 숫자가
+          반복될 가능성과 새로운 숫자가 나올 가능성은 각각의 추첨에서 동일한
+          확률 원리에 따릅니다.
+        </div>
+
+        <h3>번호 생성 결과를 어떻게 활용하나요?</h3>
+        <ol>
+          <li>참고용 번호 조합으로 사용합니다.</li>
+          <li>자동 선택과 수동 선택 중 원하는 방식으로 구매할 수 있습니다.</li>
+          <li>당첨을 보장하는 예측이 아니므로 구매 금액을 미리 제한합니다.</li>
+          <li>가족이나 주변 사람과의 대화에 재미 요소로 활용합니다.</li>
+        </ol>
+
+        <h3>건전한 이용을 위한 체크리스트</h3>
+        <ul>
+          <li>여유 자금 범위에서만 구매합니다.</li>
+          <li>당첨을 목표로 생활비나 빌린 돈을 사용하지 않습니다.</li>
+          <li>번호 선택에 대한 과도한 믿음을 갖지 않습니다.</li>
+          <li>구매 후에는 결과를 기다리기보다 일상 생활에 집중합니다.</li>
+        </ul>
+      </article>
+
+      <section class="content-card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">자주 묻는 질문</h2>
+        <div class="faq-item">
+          <h3>생성된 번호가 당첨될 가능성이 더 높나요?</h3>
+          <p>아니요. 무작위로 생성된 모든 조합은 동일한 확률로 취급됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>연속된 숫자를 뽑으면 안 되나요?</h3>
+          <p>아니요. 연속된 숫자 조합도 다른 조합과 같은 확률로 나타날 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>기록은 어디에 저장되나요?</h3>
+          <p>현재 페이지의 메모리에서만 유지되며 서버로 전송되지 않습니다.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <nav aria-label="하단 메뉴">
+          <a href="index.html">번호 추첨</a>
+          <a href="about.html">소개</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+          <a href="contact.html">문의하기</a>
+        </nav>
+        <p class="footer-note">이 안내는 일반적인 확률 원리와 책임 있는 이용을 돕기 위해 작성되었습니다.</p>
+      </footer>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>

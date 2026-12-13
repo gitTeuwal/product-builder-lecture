@@ -1,6 +1,7 @@
 const result = document.getElementById("result");
 const historyList = document.getElementById("history-list");
 const clearButton = document.getElementById("clear-button");
+const drawButton = document.getElementById("draw-button");
 const themeToggle = document.getElementById("theme-toggle");
 const history = [];
 
@@ -16,14 +17,15 @@ function setTheme(theme) {
 }
 
 const savedTheme = localStorage.getItem("lotto-theme");
-setTheme(savedTheme === "dark" ? "dark" : "light");
-
-themeToggle.addEventListener("click", () => {
-  const nextTheme =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(nextTheme);
-  localStorage.setItem("lotto-theme", nextTheme);
-});
+if (themeToggle) {
+  setTheme(savedTheme === "dark" ? "dark" : "light");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("lotto-theme", nextTheme);
+  });
+}
 
 function colorFor(number) {
   if (number <= 10) return "yellow";
@@ -82,26 +84,16 @@ function renderHistory() {
   });
 }
 
-document.getElementById("draw-button").addEventListener("click", () => {
-  const numbers = drawNumbers();
-  renderNumbers(numbers);
-  history.unshift(numbers);
-  renderHistory();
-});
+if (result && historyList && clearButton && drawButton) {
+  drawButton.addEventListener("click", () => {
+    const numbers = drawNumbers();
+    renderNumbers(numbers);
+    history.unshift(numbers);
+    renderHistory();
+  });
 
-clearButton.addEventListener("click", () => {
-  history.length = 0;
-  renderHistory();
-});
-
-window.disqus_config = function () {
-  this.page.url = "https://gitteuwal.github.io/product-builder-lecture/";
-  this.page.identifier = "product-builder-lecture-home";
-};
-
-(function () {
-  const script = document.createElement("script");
-  script.src = "https://productbuilder-o6ksqhanaw.disqus.com/embed.js";
-  script.setAttribute("data-timestamp", String(Date.now()));
-  (document.head || document.body).appendChild(script);
-})();
+  clearButton.addEventListener("click", () => {
+    history.length = 0;
+    renderHistory();
+  });
+}
