@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/</loc>
+    <loc>https://chlab.dev/</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/guide</loc>
+    <loc>https://chlab.dev/lotto</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/probability</loc>
+    <loc>https://chlab.dev/lotto/guide</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/number-guide</loc>
+    <loc>https://chlab.dev/lotto/probability</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/responsible-use</loc>
+    <loc>https://chlab.dev/lotto/number-guide</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/faq</loc>
+    <loc>https://chlab.dev/lotto/responsible-use</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/about</loc>
+    <loc>https://chlab.dev/lotto/faq</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/privacy</loc>
+    <loc>https://chlab.dev/animal-test</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/terms</loc>
+    <loc>https://chlab.dev/about</loc>
   </url>
   <url>
-    <loc>https://product-builder-lecture-dkm.pages.dev/contact</loc>
+    <loc>https://chlab.dev/privacy</loc>
+  </url>
+  <url>
+    <loc>https://chlab.dev/terms</loc>
+  </url>
+  <url>
+    <loc>https://chlab.dev/contact</loc>
   </url>
 </urlset>

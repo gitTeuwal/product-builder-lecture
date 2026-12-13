@@ -1,5 +1,19 @@
 # 진행 상황
 
+## 2026-12-13 - CH LAB Phase 1
+
+- CH LAB 루트 페이지와 SaaS 스타일 시각 시스템을 추가했습니다.
+- 전체 도구 검색, 카테고리 필터, 즐겨찾기, 최근 사용 도구를 구현했습니다.
+- 기존 로또 기능을 `/lotto`로 이전했습니다.
+- 기존 로또 상세 콘텐츠를 `/lotto/*` 경로로 이전했습니다.
+- Cloudflare Workers 정적 Assets 라우터와 301 Redirect 맵을 추가했습니다.
+- `chlab.dev` 기준 canonical, robots, sitemap을 적용했습니다.
+- `docs/audit.md`, `docs/architecture.md`, `docs/roadmap.md`, ADR을 작성했습니다.
+- 로컬 Worker 라우트, 301 Redirect, 404, JavaScript 문법, 로컬 링크 검사를 통과했습니다.
+- 사용자 승인 후 `product-builder-lecture` Worker에 실제 운영 배포했습니다.
+- `chlab.dev` 공개 경로와 기존 URL 301 Redirect를 실서비스에서 검증했습니다.
+- 배포 버전: `10920de7-4066-4703-b8f2-b7d0d52216a4`
+
 ## 현재 상태
 
 - 강아지상·고양이상 테스트 페이지를 만들고 GitHub Pages에 배포했습니다.

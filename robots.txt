@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://product-builder-lecture-dkm.pages.dev/sitemap.xml
+Sitemap: https://chlab.dev/sitemap.xml
