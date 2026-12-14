@@ -21,6 +21,8 @@ const redirects = new Map([
 
 const assetRoutes = new Map([
   ["/", "/index.html"],
+  ["/main", "/main.html"],
+  ["/tools", "/tools.html"],
   ["/lotto", "/lotto.html"],
   ["/lotto/guide", "/lotto/guide.html"],
   ["/lotto/probability", "/lotto/probability.html"],

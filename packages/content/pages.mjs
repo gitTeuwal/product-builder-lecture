@@ -6,6 +6,18 @@ export const pages = [
     footer: "chlab",
   },
   {
+    source: "packages/content/pages/main.html",
+    output: "main.html",
+    header: "main",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/tools.html",
+    output: "tools.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
     source: "packages/content/pages/lotto.html",
     output: "lotto.html",
     header: "lotto",

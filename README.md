@@ -5,6 +5,8 @@ CH LAB is a static-first online utility platform for Korean users. It provides b
 ## Current scope
 
 - CH LAB home page with tool search, category filters, favorites, and recent tools
+- Card-based main page for browsing all content
+- Browser-based prompt, text, percentage, date, and password tools
 - Lottery number generator at `/lotto`
 - Lottery probability, number selection, responsible-use, and FAQ pages
 - Animal face test
@@ -55,6 +57,8 @@ npm run check
 ## Route behavior
 
 - `/` serves the CH LAB home page.
+- `/main` serves the card-based content hub.
+- `/tools` serves the browser-based utility kit.
 - `/lotto` serves the lottery tool.
 - `/lotto/guide`, `/lotto/probability`, `/lotto/number-guide`, `/lotto/responsible-use`, and `/lotto/faq` serve lottery content.
 - `/animal-test`, `/about`, `/privacy`, `/terms`, and `/contact` serve public pages.
