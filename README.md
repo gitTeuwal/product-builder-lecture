@@ -11,7 +11,7 @@ CH LAB is a static-first online utility platform for Korean users. It provides b
 - About, privacy, terms, and contact pages
 - Cloudflare Workers static-assets routing
 - Permanent redirects for legacy URLs
-- AdSense account metadata and `Ads.txt`
+- AdSense account metadata and `ads.txt`
 
 ## Technology
 

@@ -73,7 +73,7 @@ async function copyStaticAssets() {
     "lotto.js",
     "script.js",
     "style.css",
-    "Ads.txt",
+    "ads.txt",
     "robots.txt",
     "sitemap.xml",
   ];

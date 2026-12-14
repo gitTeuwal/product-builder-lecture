@@ -54,7 +54,7 @@ The project already has useful existing features:
 - FAQ
 - About, privacy, terms, and contact pages
 - Animal face test page
-- AdSense account metadata and `Ads.txt`
+- AdSense account metadata and `ads.txt`
 
 The main migration risks are:
 
@@ -85,7 +85,7 @@ The repository currently contains the following relevant files:
 - `contact.html`: Formspree contact form
 - `animal-test.html`: independent animal-face test
 - `404.html`: custom 404 page
-- `Ads.txt`: AdSense seller declaration
+- `ads.txt`: AdSense seller declaration
 - `robots.txt`: crawler rules
 - `sitemap.xml`: public URL list
 - `.github/workflows/deploy-pages.yml`: GitHub Pages deployment workflow
@@ -253,9 +253,9 @@ The existing lottery service should move to `/lotto` with a 301 redirect from th
 
 - Root `index.html` contains `google-adsense-account` metadata.
 - Root `index.html` loads `adsbygoogle.js` with publisher ID `ca-pub-7347574217602175`.
-- `Ads.txt` contains:
+- `ads.txt` contains:
   `google.com, pub-7347574217602175, DIRECT, f08c47fec0942fa0`
-- The live domain serves `Ads.txt`.
+- The live domain serves `ads.txt`.
 
 ### Gaps and risks
 
@@ -448,7 +448,7 @@ The final framework choice must be made after confirming the actual Cloudflare d
 - FAQ
 - About, privacy, terms, and contact pages
 - Animal face test
-- AdSense publisher ID and `Ads.txt`
+- AdSense publisher ID and `ads.txt`
 
 ### Must add
 

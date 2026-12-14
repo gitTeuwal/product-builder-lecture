@@ -34,7 +34,7 @@ The current system does not require a database or server-side application.
 - `src/index.js`: Cloudflare Worker route and redirect controller
 - `wrangler.toml`: Workers static-assets configuration
 - `.assetsignore`: excludes source and documentation from public assets
-- `robots.txt`, `sitemap.xml`, `Ads.txt`: crawler and AdSense files
+- `robots.txt`, `sitemap.xml`, `ads.txt`: crawler and AdSense files
 
 ## 3. Request flow
 
@@ -98,7 +98,7 @@ The future ad component must support:
 - Consent-aware activation
 - No ad on error or content-poor pages
 
-The current publisher ID and `Ads.txt` remain unchanged.
+The current publisher ID and `ads.txt` remain unchanged.
 
 ## 8. Future tool modules
 
