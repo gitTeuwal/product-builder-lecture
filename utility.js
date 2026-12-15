@@ -126,9 +126,33 @@ if (dateForm) {
     const startTime = Date.parse(`${start}T00:00:00Z`);
     const endTime = Date.parse(`${end}T00:00:00Z`);
     const dayDifference = Math.round((endTime - startTime) / 86400000);
-    const direction = dayDifference >= 0 ? "후" : "전";
-    document.getElementById("date-output").textContent =
-      `두 날짜는 ${Math.abs(dayDifference).toLocaleString("ko-KR")}일 ${direction}입니다.`;
+    const includeStartDate =
+      document.getElementById("include-start-date").checked;
+    const startDate = new Date(startTime);
+    const endDate = new Date(endTime);
+    const formatDate = (date) =>
+      `${date.getUTCFullYear()}년 ${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일`;
+    const startText = formatDate(startDate);
+    const endText = formatDate(endDate);
+    const durationDays =
+      Math.abs(dayDifference) + (includeStartDate ? 1 : 0);
+    const weeks = Math.floor(durationDays / 7);
+    const remainingDays = durationDays % 7;
+    const months = (durationDays / 30.4375).toLocaleString("ko-KR", {
+      maximumFractionDigits: 1,
+    });
+    const years = (durationDays / 365.25).toLocaleString("ko-KR", {
+      maximumFractionDigits: 1,
+    });
+    const result =
+      dayDifference === 0 && !includeStartDate
+        ? `${startText}과 ${endText}은 같은 날입니다. 시작일을 포함하지 않으면 0일입니다.`
+        : `${startText}부터 ${endText}까지는 ` +
+          `${durationDays.toLocaleString("ko-KR")}일(` +
+          `${weeks.toLocaleString("ko-KR")}주 ${remainingDays.toLocaleString("ko-KR")}일), ` +
+          `대략 ${months}개월(${years}년)입니다.`;
+
+    document.getElementById("date-output").textContent = result;
   });
 }
 

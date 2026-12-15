@@ -14,7 +14,7 @@
       <section class="utility-hero">
         <p class="eyebrow">일정 관리</p>
         <h1>날짜 차이 계산기</h1>
-        <p>시작 날짜와 종료 날짜를 입력해 두 날짜 사이의 일수를 확인합니다.</p>
+        <p>시작일과 끝나는 날을 입력하면 일수, 주 단위, 대략의 개월·년을 알려드립니다.</p>
       </section>
 
       <nav class="utility-nav" aria-label="도구 목록">
@@ -29,13 +29,17 @@
         <div class="utility-panel-heading">
           <p class="section-kicker">일수 계산</p>
           <h2 id="date-heading">날짜를 입력하세요</h2>
-          <p>종료 날짜가 시작 날짜보다 앞이면 전 날짜로 계산합니다.</p>
+          <p>시작일과 끝나는 날 사이의 기간을 계산하며, 시작일도 세고 싶으면 아래 옵션을 켜세요.</p>
         </div>
         <form class="utility-form" id="date-form">
-          <label for="date-start">시작 날짜</label>
+          <label for="date-start">시작일</label>
           <input id="date-start" type="date" required />
-          <label for="date-end">종료 날짜</label>
+          <label for="date-end">끝나는 날</label>
           <input id="date-end" type="date" required />
+          <label class="utility-checkbox">
+            <input id="include-start-date" type="checkbox" />
+            시작일도 1일로 센다
+          </label>
           <button class="button button-primary" type="submit">날짜 차이 계산</button>
         </form>
         <div class="utility-output">

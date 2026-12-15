@@ -1,34 +1,26 @@
 const sajuForm = document.getElementById("saju-form");
 const sajuOutput = document.getElementById("saju-output");
 
-const personalityProfiles = [
-  {
-    title: "균형을 아는 현실주의자",
-    text: "새로운 변화가 찾아와도 속도를 조절하며, 주변의 흐름을 차분히 살피는 편이에요.",
-  },
-  {
-    title: "관계를 살리는 따뜻한 실행가",
-    text: "사람의 마음을 잘 읽고, 주변과 뜻을 모아 일을 완성해 나가는 따뜻한 실행가예요.",
-  },
-  {
-    title: "호기심이 큰 새로운 길의 탐험가",
-    text: "새로운 정보를 빠르게 받아들이고, 익숙하지 않은 환경에서도 방향을 찾아가요.",
-  },
-  {
-    title: "꾸준함으로 결과를 만드는 성취가",
-    text: "작은 계획을 꾸준히 이어가며 큰 결과를 만들고, 신뢰와 책임을 소중히 여겨요.",
-  },
-  {
-    title: "직관과 표현력이 밝은 창조가",
-    text: "아이디어를 말과 행동으로 옮기는 힘이 있고, 주변에 밝은 활력을 전해요.",
-  },
+const yearFortunes = [
+  "올해는 큰 변화를 억지로 서두르기보다, 차분히 방향을 정리하면 좋은 흐름이 이어져요.",
+  "올해는 주변 사람과의 연결이 힘이 됩니다. 믿을 만한 사람과 함께 계획하면 성과가 커져요.",
+  "올해는 새로운 경험을 받아들이기 좋은 시기예요. 작은 도전을 하나씩 시작해 보세요.",
+  "올해는 꾸준함이 가장 큰 힘이 됩니다. 오늘의 작은 습관을 계속 이어가면 결과가 쌓여요.",
+  "올해는 표현력과 아이디어가 빛나는 흐름이에요. 생각을 말과 행동으로 옮겨 보세요.",
 ];
 
-const timeProfiles = [
-  "안정적인 하루 리듬을 만들면 집중력이 더 잘 올라가요.",
-  "아침에 세운 계획을 낮 동안의 행동으로 이어가면 성과가 커질 수 있어요.",
-  "사람과의 대화를 통해 생각을 정리하면 답이 더 쉽게 보일 수 있어요.",
-  "여유를 가진 시간에 새로운 아이디어가 자연스럽게 떠오르기도 해요.",
+const monthFortunes = [
+  "이번 달은 생활 리듬을 정리하고 한 가지에 집중하면 마음이 편안해져요.",
+  "이번 달은 사람과의 대화를 통해 뜻밖의 답을 찾을 수 있어요. 의견을 부드럽게 나눠 보세요.",
+  "이번 달은 계획을 작게 나누면 실행력이 높아져요. 쉬운 일부터 차근차근 시작해 보세요.",
+  "이번 달은 여유를 가진 시간에 새로운 아이디어가 떠오를 수 있어요. 메모해 두면 도움이 돼요.",
+];
+
+const dayFortunes = [
+  "오늘은 무리한 결정을 미루고, 필요한 정보만 차분히 확인하면 좋습니다.",
+  "오늘은 가까운 사람에게 먼저 따뜻한 말을 건네면 관계가 한결 부드러워져요.",
+  "오늘은 한 가지 일을 끝내는 데 집중하면 답답함이 줄고 자신감이 올라가요.",
+  "오늘은 예상보다 느긋하게 움직여도 괜찮아요. 몸과 마음의 리듬을 살피는 시간이 됩니다.",
 ];
 
 function hashInput(value) {
@@ -41,30 +33,36 @@ function hashInput(value) {
 
 function createResult(dateValue, timeValue, genderValue) {
   const date = new Date(`${dateValue}T00:00:00Z`);
-  const seed = hashInput(`${dateValue}-${timeValue}-${genderValue}`);
-  const personality = personalityProfiles[seed % personalityProfiles.length];
-  const timeAdvice = timeProfiles[(seed >>> 3) % timeProfiles.length];
+  const year = date.getUTCFullYear();
   const month = date.getUTCMonth() + 1;
   const day = date.getUTCDate();
-  const season =
-    month >= 3 && month <= 5
-      ? "봄처럼 새로운 시작을 만들어 가는 흐름이에요."
-      : month >= 6 && month <= 8
-        ? "여름처럼 마음을 적극적으로 표현해 가는 흐름이에요."
-        : month >= 9 && month <= 11
-          ? "가을처럼 필요한 것을 정리하고 선택해 가는 흐름이에요."
-          : "겨울처럼 차분히 준비하며 내실을 다지는 흐름이에요.";
-  const relationship =
-    day % 2 === 0
-      ? "오해가 생길 수 있을 때는 결론을 서두르기보다 상대의 뜻을 한 번 더 확인해 보세요."
-      : "솔직한 대화가 관계를 단단하게 만들고, 작은 감사 표현이 큰 힘이 될 수 있어요.";
+  const baseSeed = hashInput(`${dateValue}-${timeValue}-${genderValue}`);
 
   return {
-    personality,
-    season,
-    timeAdvice,
-    relationship,
+    year: {
+      label: `${year}년생 연운`,
+      text: yearFortunes[baseSeed % yearFortunes.length],
+    },
+    month: {
+      label: `${month}월생 월운`,
+      text: monthFortunes[(baseSeed >>> 3) % monthFortunes.length],
+    },
+    day: {
+      label: `${day}일생 일운`,
+      text: dayFortunes[(baseSeed >>> 6) % dayFortunes.length],
+    },
   };
+}
+
+function appendFortune(container, fortune) {
+  const card = document.createElement("article");
+  card.className = "saju-fortune";
+  const label = document.createElement("h4");
+  label.textContent = fortune.label;
+  const text = document.createElement("p");
+  text.textContent = fortune.text;
+  card.append(label, text);
+  container.append(card);
 }
 
 if (sajuForm) {
@@ -77,28 +75,22 @@ if (sajuForm) {
 
     sajuOutput.replaceChildren();
 
-    const title = document.createElement("h3");
-    title.textContent = result.personality.title;
     const intro = document.createElement("p");
+    intro.className = "saju-intro";
     intro.textContent =
-      "입력하신 생년월일을 기준으로 가볍게 살펴보면 이런 성향이 느껴져요.";
-    const personality = document.createElement("p");
-    personality.textContent = result.personality.text;
+      "입력하신 생년월일을 기준으로 연운, 월운, 일운을 가볍게 살펴보았어요.";
 
-    const season = document.createElement("p");
-    season.innerHTML = `<strong>현재의 흐름</strong><br>${result.season}`;
-    const timing = document.createElement("p");
-    timing.innerHTML = `<strong>생활 조언</strong><br>${result.timeAdvice}`;
-    const relationship = document.createElement("p");
-    relationship.innerHTML = `<strong>관계의 포인트</strong><br>${result.relationship}`;
+    const grid = document.createElement("div");
+    grid.className = "saju-fortune-grid";
+    appendFortune(grid, result.year);
+    appendFortune(grid, result.month);
+    appendFortune(grid, result.day);
 
-    sajuOutput.append(
-      title,
-      intro,
-      personality,
-      season,
-      timing,
-      relationship,
-    );
+    const note = document.createElement("p");
+    note.className = "saju-note";
+    note.textContent =
+      "이 결과는 참고용이며, 중요한 결정은 현재 상황과 주변의 조언을 함께 살펴보세요.";
+
+    sajuOutput.append(intro, grid, note);
   });
 }
