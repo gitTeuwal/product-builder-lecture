@@ -33,14 +33,16 @@ function setTheme(theme) {
   themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
 }
 
-const savedTheme = localStorage.getItem("lotto-theme");
+const savedTheme =
+  localStorage.getItem("chlab-theme") ||
+  localStorage.getItem("lotto-theme");
 if (themeToggle) {
   setTheme(savedTheme === "dark" ? "dark" : "light");
   themeToggle.addEventListener("click", () => {
     const nextTheme =
       document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
-    localStorage.setItem("lotto-theme", nextTheme);
+    localStorage.setItem("chlab-theme", nextTheme);
   });
 }
 

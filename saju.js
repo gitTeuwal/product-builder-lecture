@@ -1,5 +1,25 @@
 const sajuForm = document.getElementById("saju-form");
 const sajuOutput = document.getElementById("saju-output");
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-label", isDark ? "화이트 모드로 전환" : "다크 모드로 전환");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
+}
+
+if (themeToggle) {
+  const savedTheme = localStorage.getItem("chlab-theme");
+  setTheme(savedTheme === "dark" ? "dark" : "light");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("chlab-theme", nextTheme);
+  });
+}
 
 const yearFortunes = [
   "올해는 큰 변화를 억지로 서두르기보다, 차분히 방향을 정리하면 좋은 흐름이 이어져요.",
