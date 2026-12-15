@@ -29,6 +29,7 @@ The current system does not require a database or server-side application.
 - `index.html`: generated CH LAB home page
 - `chlab.css`: home-page visual system
 - `app.js`: search, category filters, favorites, recent tools, theme, and mobile menu
+- `age.js`: age, zodiac, and star-sign calculation UI
 - `lotto.html`: lottery tool
 - `lotto.js`: lottery calculation and history UI
 - `lotto/*.html`: lottery content pages

@@ -1088,6 +1088,34 @@ h1 {
     line-height: 1.7;
   }
 
+  .date-result {
+    display: grid;
+    gap: 7px;
+  }
+
+  .date-result-range,
+  .date-result-unit,
+  .date-result-mode {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .date-result-days {
+    color: var(--accent);
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .date-result-mode {
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+  }
+
 .utility-copy {
     width: fit-content;
     padding: 10px 14px;
@@ -1230,10 +1258,9 @@ h1 {
     line-height: 1.75;
   }
 
-  .saju-fortune-grid {
+  .saju-fortune-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 
   .saju-fortune {
@@ -1249,14 +1276,56 @@ h1 {
     font-size: 14px;
   }
 
+  .saju-fortune-title {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+  }
+
   .saju-fortune p {
     color: var(--ink);
     line-height: 1.75;
   }
 
+  .age-output {
+    display: grid;
+    min-height: 180px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+  }
+
+  .age-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .age-result-card {
+    display: grid;
+    gap: 5px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .age-result-card span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .age-result-card strong {
+    color: var(--accent);
+    font-size: 18px;
+  }
+
   @media (max-width: 860px) {
-    .saju-fortune-grid {
-      grid-template-columns: 1fr;
+    .age-result-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

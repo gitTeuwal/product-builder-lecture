@@ -69,6 +69,7 @@ function extractPage(html) {
 async function copyStaticAssets() {
   const assets = [
     "app.js",
+    "age.js",
     "chlab.css",
     "lotto.js",
     "main.js",

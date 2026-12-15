@@ -23,6 +23,13 @@ const dayFortunes = [
   "오늘은 예상보다 느긋하게 움직여도 괜찮아요. 몸과 마음의 리듬을 살피는 시간이 됩니다.",
 ];
 
+const totalFortunes = [
+  "전체적으로는 큰 결정을 서두르기보다, 지금의 리듬을 차분히 살피며 한 걸음씩 나아가는 편이 좋아요.",
+  "전체적으로는 사람과의 관계가 좋은 흐름의 중심이 됩니다. 솔직하고 따뜻하게 마음을 나눠 보세요.",
+  "전체적으로는 새로운 경험을 받아들이기 좋은 시기예요. 작은 변화부터 시작하면 흐름이 밝아져요.",
+  "전체적으로는 꾸준함과 책임감이 힘이 됩니다. 오늘의 작은 습관을 이어가면 좋은 결과가 쌓여요.",
+];
+
 function hashInput(value) {
   let hash = 0;
   for (const character of value) {
@@ -40,16 +47,24 @@ function createResult(dateValue, timeValue, genderValue) {
 
   return {
     year: {
-      label: `${year}년생 연운`,
+      label: "년",
+      title: `${year}년생 연운`,
       text: yearFortunes[baseSeed % yearFortunes.length],
     },
     month: {
-      label: `${month}월생 월운`,
+      label: "월",
+      title: `${month}월생 월운`,
       text: monthFortunes[(baseSeed >>> 3) % monthFortunes.length],
     },
     day: {
-      label: `${day}일생 일운`,
+      label: "일",
+      title: `${day}일생 일운`,
       text: dayFortunes[(baseSeed >>> 6) % dayFortunes.length],
+    },
+    total: {
+      label: "총운",
+      title: "전체 운세",
+      text: totalFortunes[(baseSeed >>> 9) % totalFortunes.length],
     },
   };
 }
@@ -59,9 +74,12 @@ function appendFortune(container, fortune) {
   card.className = "saju-fortune";
   const label = document.createElement("h4");
   label.textContent = fortune.label;
+  const title = document.createElement("p");
+  title.className = "saju-fortune-title";
+  title.textContent = fortune.title;
   const text = document.createElement("p");
   text.textContent = fortune.text;
-  card.append(label, text);
+  card.append(label, title, text);
   container.append(card);
 }
 
@@ -78,19 +96,20 @@ if (sajuForm) {
     const intro = document.createElement("p");
     intro.className = "saju-intro";
     intro.textContent =
-      "입력하신 생년월일을 기준으로 연운, 월운, 일운을 가볍게 살펴보았어요.";
+      "입력하신 생년월일을 기준으로 년·월·일 운세와 총운을 차례로 살펴보았어요.";
 
-    const grid = document.createElement("div");
-    grid.className = "saju-fortune-grid";
-    appendFortune(grid, result.year);
-    appendFortune(grid, result.month);
-    appendFortune(grid, result.day);
+    const list = document.createElement("div");
+    list.className = "saju-fortune-list";
+    appendFortune(list, result.year);
+    appendFortune(list, result.month);
+    appendFortune(list, result.day);
+    appendFortune(list, result.total);
 
     const note = document.createElement("p");
     note.className = "saju-note";
     note.textContent =
       "이 결과는 참고용이며, 중요한 결정은 현재 상황과 주변의 조언을 함께 살펴보세요.";
 
-    sajuOutput.append(intro, grid, note);
+    sajuOutput.append(intro, list, note);
   });
 }

@@ -6,6 +6,6 @@
     "build": "node scripts/build.mjs",
     "dev": "npm run build && npx wrangler dev --local --config wrangler.toml --port 8787",
     "deploy": "npm run build && npx wrangler deploy --config wrangler.toml",
-    "check": "npm run build && node --check scripts/build.mjs && node --check scripts/check.mjs && node --check packages/templates/layout.mjs && node --check packages/templates/header.mjs && node --check packages/templates/footer.mjs && node --check src/index.js && node --check utility.js && node --check main.js && node scripts/check.mjs"
+    "check": "npm run build && node --check scripts/build.mjs && node --check scripts/check.mjs && node --check packages/templates/layout.mjs && node --check packages/templates/header.mjs && node --check packages/templates/footer.mjs && node --check src/index.js && node --check utility.js && node --check age.js && node --check main.js && node scripts/check.mjs"
   }
 }

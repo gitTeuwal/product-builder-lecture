@@ -144,15 +144,31 @@ if (dateForm) {
     const years = (durationDays / 365.25).toLocaleString("ko-KR", {
       maximumFractionDigits: 1,
     });
-    const result =
-      dayDifference === 0 && !includeStartDate
-        ? `${startText}과 ${endText}은 같은 날입니다. 시작일을 포함하지 않으면 0일입니다.`
-        : `${startText}부터 ${endText}까지는 ` +
-          `${durationDays.toLocaleString("ko-KR")}일(` +
-          `${weeks.toLocaleString("ko-KR")}주 ${remainingDays.toLocaleString("ko-KR")}일), ` +
-          `대략 ${months}개월(${years}년)입니다.`;
+    const output = document.getElementById("date-output");
+    output.replaceChildren();
 
-    document.getElementById("date-output").textContent = result;
+    const range = document.createElement("span");
+    range.className = "date-result-range";
+    range.textContent = `${startText} — ${endText}`;
+
+    const days = document.createElement("strong");
+    days.className = "date-result-days";
+    days.textContent =
+      dayDifference === 0 && !includeStartDate
+        ? "같은 날 · 0일"
+        : `${durationDays.toLocaleString("ko-KR")}일`;
+
+    const units = document.createElement("span");
+    units.className = "date-result-unit";
+    units.textContent =
+      `${weeks.toLocaleString("ko-KR")}주 ${remainingDays.toLocaleString("ko-KR")}일 · ` +
+      `약 ${months}개월 · 약 ${years}년`;
+
+    const mode = document.createElement("span");
+    mode.className = "date-result-mode";
+    mode.textContent = includeStartDate ? "시작일 포함" : "시작일 제외";
+
+    output.append(range, days, units, mode);
   });
 }
 

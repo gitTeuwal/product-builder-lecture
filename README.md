@@ -62,6 +62,7 @@ npm run check
 - `/` serves the CH LAB home page.
 - `/main` serves the card-based content hub.
 - `/tools` serves the browser-based utility kit.
+- `/age-zodiac` serves the age, zodiac, and star-sign calculator.
 - `/lotto` serves the lottery tool.
 - `/lotto/guide`, `/lotto/probability`, `/lotto/number-guide`, `/lotto/responsible-use`, and `/lotto/faq` serve lottery content.
 - `/about`, `/privacy`, `/terms`, and `/contact` serve public pages.
