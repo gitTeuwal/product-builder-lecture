@@ -239,6 +239,41 @@ h1 {
   box-shadow: var(--card-shadow);
 }
 
+.lottery-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--history-bg);
+}
+
+.lottery-tab {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.lottery-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(34, 41, 66, 0.1);
+}
+
+.lottery-tab:focus-visible {
+  outline: 3px solid #bcb8ff;
+  outline-offset: 2px;
+}
+
 .result-heading {
   margin: 0;
   color: var(--result-heading);

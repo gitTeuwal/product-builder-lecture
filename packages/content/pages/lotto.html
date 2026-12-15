@@ -7,7 +7,7 @@
     <meta name="google-adsense-account" content="ca-pub-7347574217602175" />
     <meta
       name="description"
-      content="1부터 45까지 중 중복되지 않는 로또 번호 6개를 무작위로 추첨하고, 로또 확률과 건전한 이용 방법을 안내합니다."
+      content="일반 로또 6개와 연금복권 720+ 번호를 종류별로 무작위 추첨하고, 로또 확률과 건전한 이용 방법을 안내합니다."
     />
     <title>CH LAB · 로또 번호 추첨</title>
     <link rel="canonical" href="https://chlab.dev/lotto" />
@@ -60,31 +60,62 @@
         </div>
         <h1 id="page-title">오늘의 번호를<br />추첨해 보세요</h1>
         <p class="subtitle">
-          1부터 45까지, 행운의 숫자 6개를 뽑아드려요.<br />버튼을 눌러 새로운
-          조합을 만들어 보세요.
+          일반 로또와 연금복권 720+ 번호를<br />원하는 종류를 선택해 뽑아보세요.
         </p>
       </section>
 
       <section class="draw-card" aria-labelledby="result-heading">
-        <h2 class="result-heading" id="result-heading">행운의 로또 번호</h2>
-        <div
-          class="balls"
-          id="result"
-          aria-live="polite"
-          aria-label="아직 추첨 전입니다"
-        >
-          <span class="ball ball-yellow">?</span>
-          <span class="ball ball-blue">?</span>
-          <span class="ball ball-red">?</span>
-          <span class="ball ball-gray">?</span>
-          <span class="ball ball-green">?</span>
-          <span class="ball ball-yellow">?</span>
+        <div class="lottery-tabs" role="tablist" aria-label="로또 종류">
+          <button
+            class="lottery-tab"
+            id="tab-general"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="draw-panel"
+            data-lottery-type="general"
+          >
+            일반 로또
+          </button>
+          <button
+            class="lottery-tab"
+            id="tab-pension"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="draw-panel"
+            data-lottery-type="pension"
+            tabindex="-1"
+          >
+            연금복권 720+
+          </button>
         </div>
-        <button class="draw-button" id="draw-button" type="button">
-          <span aria-hidden="true">↻</span>
-          번호 추첨하기
-        </button>
-        <p class="hint">매번 새로운 6개의 숫자를 무작위로 뽑아요</p>
+
+        <div id="draw-panel" role="tabpanel" aria-labelledby="tab-general">
+          <h2 class="result-heading" id="result-heading">
+            행운의 로또 번호
+          </h2>
+          <div
+            class="balls"
+            id="result"
+            aria-live="polite"
+            aria-label="아직 추첨 전입니다"
+          >
+            <span class="ball ball-yellow">?</span>
+            <span class="ball ball-blue">?</span>
+            <span class="ball ball-red">?</span>
+            <span class="ball ball-gray">?</span>
+            <span class="ball ball-green">?</span>
+            <span class="ball ball-yellow">?</span>
+          </div>
+          <button class="draw-button" id="draw-button" type="button">
+            <span aria-hidden="true">↻</span>
+            번호 추첨하기
+          </button>
+          <p class="hint" id="draw-hint">
+            1부터 45까지 중복 없는 6개를 무작위 순서로 뽑아요
+          </p>
+        </div>
       </section>
 
       <section class="history-section" aria-labelledby="history-heading">
@@ -113,8 +144,8 @@
         <div class="feature-grid">
           <article class="feature-card">
             <span class="feature-number">01</span>
-            <h3>중복 없는 조합</h3>
-            <p>1부터 45까지의 숫자에서 서로 다른 6개를 뽑습니다.</p>
+            <h3>일반 로또 조합</h3>
+            <p>일반 로또는 1부터 45까지의 숫자에서 서로 다른 6개를 뽑습니다.</p>
           </article>
           <article class="feature-card">
             <span class="feature-number">02</span>
