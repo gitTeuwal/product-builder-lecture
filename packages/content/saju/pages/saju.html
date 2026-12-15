@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="생년월일과 태어난 시간을 바탕으로 간단한 사주 성향을 살펴보는 참고용 콘텐츠입니다."
+    />
+    <title>사주 풀이 · CH LAB</title>
+    <link rel="canonical" href="https://chlab.dev/saju" />
+    <link rel="stylesheet" href="chlab.css" />
+  </head>
+  <body>
+    <main id="main-content">
+      <section class="utility-hero">
+        <p class="eyebrow">생활 · 사주 콘텐츠</p>
+        <h1>사주 풀이</h1>
+        <p>
+          생년월일과 태어난 시간을 바탕으로 성향과 흐름을 간단히 살펴보는
+          참고용 콘텐츠입니다.
+        </p>
+      </section>
+
+      <section class="utility-panel" aria-labelledby="saju-heading">
+        <div class="utility-panel-heading">
+          <p class="section-kicker">생년월일 입력</p>
+          <h2 id="saju-heading">나의 사주 성향 살펴보기</h2>
+          <p>
+            입력한 정보는 브라우저에서만 처리됩니다. 결과는 재미와 참고를 위한
+            간단한 해석이며 실제 운명을 보장하지 않습니다.
+          </p>
+        </div>
+        <form class="utility-form" id="saju-form">
+          <label for="birth-date">생년월일</label>
+          <input id="birth-date" type="date" required />
+          <label for="birth-time">태어난 시간</label>
+          <select id="birth-time">
+            <option value="unknown">시간을 잘 모르겠어요</option>
+            <option value="0">자시(23:00~01:00)</option>
+            <option value="1">축시(01:00~03:00)</option>
+            <option value="2">인시(03:00~05:00)</option>
+            <option value="3">묘시(05:00~07:00)</option>
+            <option value="4">진시(07:00~09:00)</option>
+            <option value="5">사시(09:00~11:00)</option>
+            <option value="6">오시(11:00~13:00)</option>
+            <option value="7">미시(13:00~15:00)</option>
+            <option value="8">신시(15:00~17:00)</option>
+            <option value="9">유시(17:00~19:00)</option>
+            <option value="10">술시(19:00~21:00)</option>
+            <option value="11">해시(21:00~23:00)</option>
+          </select>
+          <label for="birth-gender">성별</label>
+          <select id="birth-gender">
+            <option value="none">선택 안 함</option>
+            <option value="female">여성</option>
+            <option value="male">남성</option>
+          </select>
+          <button class="button button-primary" type="submit">
+            사주 풀이 보기
+          </button>
+        </form>
+        <div class="utility-output">
+          <label for="saju-output">풀이 결과</label>
+          <div class="saju-output" id="saju-output" aria-live="polite">
+            생년월일을 입력하고 사주 풀이 보기 버튼을 눌러주세요.
+          </div>
+        </div>
+      </section>
+
+      <section class="utility-content" aria-labelledby="saju-guide-heading">
+        <p class="section-kicker">이용 안내</p>
+        <h2 id="saju-guide-heading">사주 풀이를 가볍게 즐기는 방법</h2>
+        <div class="utility-content-grid">
+          <article>
+            <h3>참고용 해석</h3>
+            <p>결과는 성향과 생활 관점을 돕기 위한 참고 자료이며 절대적인 예언이 아닙니다.</p>
+          </article>
+          <article>
+            <h3>중요한 결정은 별도 확인</h3>
+            <p>진로, 재정, 건강과 같은 중요한 결정은 전문가의 조언과 현실적인 정보를 함께 확인하세요.</p>
+          </article>
+          <article>
+            <h3>입력값은 저장하지 않음</h3>
+            <p>생년월일과 시간은 브라우저에서만 처리하며 서버로 전송하거나 저장하지 않습니다.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="saju.js" defer></script>
+  </body>
+</html>

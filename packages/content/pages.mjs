@@ -1,122 +1,19 @@
+import { pages as homePages } from "./home/pages.mjs";
+import { pages as mainPages } from "./main/pages.mjs";
+import { pages as toolsPages } from "./tools/pages.mjs";
+import { pages as lottoPages } from "./lotto/pages.mjs";
+import { pages as sajuPages } from "./saju/pages.mjs";
+import { pages as infoPages } from "./info/pages.mjs";
+import { pages as animalPages } from "./animal/pages.mjs";
+import { pages as systemPages } from "./system/pages.mjs";
+
 export const pages = [
-  {
-    source: "packages/content/pages/home.html",
-    output: "index.html",
-    header: "chlab",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/main.html",
-    output: "main.html",
-    header: "main",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools.html",
-    output: "tools.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools-ai-prompt.html",
-    output: "tools/ai-prompt.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools-text-count.html",
-    output: "tools/text-count.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools-percent.html",
-    output: "tools/percent.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools-date-diff.html",
-    output: "tools/date-diff.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/tools-password.html",
-    output: "tools/password.html",
-    header: "utility",
-    footer: "chlab",
-  },
-  {
-    source: "packages/content/pages/lotto.html",
-    output: "lotto.html",
-    header: "lotto",
-    footer: "lotto",
-  },
-  {
-    source: "packages/content/pages/about.html",
-    output: "about.html",
-    header: "content",
-    footer: "content",
-  },
-  {
-    source: "packages/content/pages/privacy.html",
-    output: "privacy.html",
-    header: "content",
-    footer: "content",
-  },
-  {
-    source: "packages/content/pages/terms.html",
-    output: "terms.html",
-    header: "content",
-    footer: "content",
-  },
-  {
-    source: "packages/content/pages/contact.html",
-    output: "contact.html",
-    header: "content",
-    footer: "content",
-  },
-  {
-    source: "packages/content/pages/animal-test.html",
-    output: "animal-test.html",
-    header: "source",
-    footer: "none",
-  },
-  {
-    source: "packages/content/pages/404.html",
-    output: "404.html",
-    header: "minimal",
-    footer: "none",
-  },
-  {
-    source: "packages/content/pages/lotto-guide.html",
-    output: "lotto/guide.html",
-    header: "lotto",
-    footer: "lotto",
-  },
-  {
-    source: "packages/content/pages/lotto-probability.html",
-    output: "lotto/probability.html",
-    header: "lotto",
-    footer: "lotto",
-  },
-  {
-    source: "packages/content/pages/lotto-number-guide.html",
-    output: "lotto/number-guide.html",
-    header: "lotto",
-    footer: "lotto",
-  },
-  {
-    source: "packages/content/pages/lotto-responsible-use.html",
-    output: "lotto/responsible-use.html",
-    header: "lotto",
-    footer: "lotto",
-  },
-  {
-    source: "packages/content/pages/lotto-faq.html",
-    output: "lotto/faq.html",
-    header: "lotto",
-    footer: "lotto",
-  },
+  ...homePages,
+  ...mainPages,
+  ...toolsPages,
+  ...lottoPages,
+  ...sajuPages,
+  ...infoPages,
+  ...animalPages,
+  ...systemPages,
 ];

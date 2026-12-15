@@ -1,46 +1,4 @@
-const redirects = new Map([
-  ["/index.html", "/"],
-  ["/lotto.html", "/lotto"],
-  ["/guide", "/lotto/guide"],
-  ["/guide.html", "/lotto/guide"],
-  ["/probability", "/lotto/probability"],
-  ["/probability.html", "/lotto/probability"],
-  ["/number-guide", "/lotto/number-guide"],
-  ["/number-guide.html", "/lotto/number-guide"],
-  ["/responsible-use", "/lotto/responsible-use"],
-  ["/responsible-use.html", "/lotto/responsible-use"],
-  ["/faq", "/lotto/faq"],
-  ["/faq.html", "/lotto/faq"],
-  ["/animal-test.html", "/animal-test"],
-  ["/about.html", "/about"],
-  ["/privacy.html", "/privacy"],
-  ["/terms.html", "/terms"],
-  ["/contact.html", "/contact"],
-  ["/404.html", "/404"],
-]);
-
-const assetRoutes = new Map([
-  ["/", "/index.html"],
-  ["/main", "/main.html"],
-  ["/tools", "/tools.html"],
-  ["/tools/ai-prompt", "/tools/ai-prompt.html"],
-  ["/tools/text-count", "/tools/text-count.html"],
-  ["/tools/percent", "/tools/percent.html"],
-  ["/tools/date-diff", "/tools/date-diff.html"],
-  ["/tools/password", "/tools/password.html"],
-  ["/lotto", "/lotto.html"],
-  ["/lotto/guide", "/lotto/guide.html"],
-  ["/lotto/probability", "/lotto/probability.html"],
-  ["/lotto/number-guide", "/lotto/number-guide.html"],
-  ["/lotto/responsible-use", "/lotto/responsible-use.html"],
-  ["/lotto/faq", "/lotto/faq.html"],
-  ["/animal-test", "/animal-test.html"],
-  ["/about", "/about.html"],
-  ["/privacy", "/privacy.html"],
-  ["/terms", "/terms.html"],
-  ["/contact", "/contact.html"],
-  ["/404", "/404.html"],
-]);
+import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 
 function normalizePath(pathname) {
   if (pathname === "/") return pathname;

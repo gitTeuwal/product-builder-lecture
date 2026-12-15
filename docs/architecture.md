@@ -16,8 +16,11 @@ The current system does not require a database or server-side application.
 
 ## 2. Source layout
 
-- `packages/content/pages/*.html`: content-specific source pages
-- `packages/content/pages.mjs`: page-to-output mapping
+- `packages/content/<content>/pages/*.html`: content-specific source pages
+- `packages/content/<content>/pages.mjs`: content-specific page-to-output mapping
+- `packages/content/<content>/routes.mjs`: content-specific clean URL and redirect mapping
+- `packages/content/pages.mjs`: aggregated page-to-output mapping
+- `packages/content/routes.mjs`: aggregated clean URL and redirect mappings
 - `packages/templates/header.mjs`: shared header variants
 - `packages/templates/footer.mjs`: shared footer variants
 - `packages/templates/layout.mjs`: common document layout
@@ -38,13 +41,13 @@ The current system does not require a database or server-side application.
 
 ## 3. Request flow
 
-1. `npm run build` reads content-specific HTML files.
+1. `npm run build` reads content-specific HTML files through the aggregate page package.
 2. Shared Header/Footer templates are injected by the layout package.
 3. Static HTML and assets are written to `dist/`.
 4. A request reaches the Cloudflare Worker.
 5. The Worker normalizes a trailing slash.
 6. The Worker checks the permanent redirect map.
-7. For a clean URL, the Worker maps it to the corresponding static HTML file.
+7. For a clean URL, the Worker maps it through the aggregated route package to the corresponding static HTML file.
 8. The Worker fetches the asset through `env.ASSETS`.
 9. Security headers are added to the response.
 10. Missing paths return the custom 404 page with HTTP 404.

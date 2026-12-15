@@ -21,7 +21,6 @@ export function renderHeader(variant) {
             <a href="/main" aria-current="page">메인</a>
             <a href="#content-cards">전체 콘텐츠</a>
             <a href="/tools">도구 키트</a>
-            <a href="/lotto">로또 추첨</a>
             <a href="/about">소개</a>
           </nav>
           <button
@@ -126,7 +125,6 @@ export function renderHeader(variant) {
             <a href="/">홈</a>
             <a href="/main">메인</a>
             <a href="/tools" aria-current="page">도구 키트</a>
-            <a href="/lotto">로또 추첨</a>
             <a href="/about">소개</a>
           </nav>
           <button
@@ -151,7 +149,6 @@ export function renderHeader(variant) {
         </a>
         <nav class="site-nav" aria-label="주요 메뉴">
           <a href="/">홈</a>
-          <a href="/lotto">로또 추첨</a>
           <a href="/lotto/guide">이용 안내</a>
           <a href="/about">소개</a>
         </nav>

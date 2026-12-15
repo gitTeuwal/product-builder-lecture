@@ -38,7 +38,10 @@ Build generated HTML:
 npm run build
 ```
 
-The source HTML files live in `packages/content/pages`. Shared Header/Footer templates live in `packages/templates`.
+The source HTML files live in content-specific packages under `packages/content/<content>/pages`.
+Page mappings and route mappings are exported by each content package and aggregated by
+`packages/content/pages.mjs` and `packages/content/routes.mjs`.
+Shared Header/Footer templates live in `packages/templates`.
 
 Run a local Worker preview:
 

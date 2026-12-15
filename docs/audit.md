@@ -7,8 +7,10 @@ Audit date: 2026-12-13
 The Phase 0 findings are retained as the historical baseline. The repository has since added:
 
 - `package.json` scripts for build, local development, validation, and deployment
-- `packages/content/pages` for content-specific HTML sources
-- `packages/content/pages.mjs` for page-to-output mapping
+- `packages/content/<content>/pages` for content-specific HTML sources
+- `packages/content/<content>/pages.mjs` for content-specific page-to-output mapping
+- `packages/content/<content>/routes.mjs` for content-specific routing mappings
+- `packages/content/pages.mjs` and `packages/content/routes.mjs` for aggregated mappings
 - `packages/templates` for shared Header/Footer/Layout templates
 - `scripts/build.mjs` for static HTML generation
 - `scripts/check.mjs` for generated page and local-reference validation

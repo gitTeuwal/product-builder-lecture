@@ -1,0 +1,30 @@
+import { redirects as homeRedirects, assetRoutes as homeRoutes } from "./home/routes.mjs";
+import { redirects as mainRedirects, assetRoutes as mainRoutes } from "./main/routes.mjs";
+import { redirects as toolsRedirects, assetRoutes as toolsRoutes } from "./tools/routes.mjs";
+import { redirects as lottoRedirects, assetRoutes as lottoRoutes } from "./lotto/routes.mjs";
+import { redirects as sajuRedirects, assetRoutes as sajuRoutes } from "./saju/routes.mjs";
+import { redirects as infoRedirects, assetRoutes as infoRoutes } from "./info/routes.mjs";
+import { redirects as animalRedirects, assetRoutes as animalRoutes } from "./animal/routes.mjs";
+import { redirects as systemRedirects, assetRoutes as systemRoutes } from "./system/routes.mjs";
+
+export const redirects = new Map([
+  ...homeRedirects,
+  ...mainRedirects,
+  ...toolsRedirects,
+  ...lottoRedirects,
+  ...sajuRedirects,
+  ...infoRedirects,
+  ...animalRedirects,
+  ...systemRedirects,
+]);
+
+export const assetRoutes = new Map([
+  ...homeRoutes,
+  ...mainRoutes,
+  ...toolsRoutes,
+  ...lottoRoutes,
+  ...sajuRoutes,
+  ...infoRoutes,
+  ...animalRoutes,
+  ...systemRoutes,
+]);

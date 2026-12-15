@@ -88,14 +88,23 @@
 
 완료일: 2026-12-14
 
-- HTML 소스를 콘텐츠별로 분리했습니다.
-  - `packages/content/pages`
+- HTML 소스를 콘텐츠별 패키지로 분리했습니다.
+  - `packages/content/home/pages`
+  - `packages/content/main/pages`
+  - `packages/content/tools/pages`
+  - `packages/content/lotto/pages`
+  - `packages/content/saju/pages`
+  - `packages/content/info/pages`
+  - `packages/content/animal/pages`
+  - `packages/content/system/pages`
 - 공통 Header/Footer/Layout을 템플릿 패키지로 분리했습니다.
   - `packages/templates/header.mjs`
   - `packages/templates/footer.mjs`
   - `packages/templates/layout.mjs`
-- 페이지 출력 매핑을 별도 패키지로 관리했습니다.
+- 페이지 출력 매핑과 라우팅 경로를 콘텐츠별 패키지로 관리했습니다.
+  - `packages/content/<content>/pages.mjs`
   - `packages/content/pages.mjs`
+  - `packages/content/routes.mjs`
 - 정적 HTML 생성 빌드를 추가했습니다.
   - `scripts/build.mjs`
 - 생성된 HTML과 로컬 링크 검사를 추가했습니다.
