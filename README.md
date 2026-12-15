@@ -64,7 +64,7 @@ npm run check
 - `/tools` serves the browser-based utility kit.
 - `/lotto` serves the lottery tool.
 - `/lotto/guide`, `/lotto/probability`, `/lotto/number-guide`, `/lotto/responsible-use`, and `/lotto/faq` serve lottery content.
-- `/animal-test`, `/about`, `/privacy`, `/terms`, and `/contact` serve public pages.
+- `/about`, `/privacy`, `/terms`, and `/contact` serve public pages.
 - Legacy `.html` URLs and old lottery detail URLs return HTTP 301.
 - Missing paths return HTTP 404 with `404.html`.
 

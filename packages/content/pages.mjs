@@ -4,7 +4,6 @@ import { pages as toolsPages } from "./tools/pages.mjs";
 import { pages as lottoPages } from "./lotto/pages.mjs";
 import { pages as sajuPages } from "./saju/pages.mjs";
 import { pages as infoPages } from "./info/pages.mjs";
-import { pages as animalPages } from "./animal/pages.mjs";
 import { pages as systemPages } from "./system/pages.mjs";
 
 export const pages = [
@@ -14,6 +13,5 @@ export const pages = [
   ...lottoPages,
   ...sajuPages,
   ...infoPages,
-  ...animalPages,
   ...systemPages,
 ];

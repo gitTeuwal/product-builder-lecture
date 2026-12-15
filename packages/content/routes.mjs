@@ -4,7 +4,6 @@ import { redirects as toolsRedirects, assetRoutes as toolsRoutes } from "./tools
 import { redirects as lottoRedirects, assetRoutes as lottoRoutes } from "./lotto/routes.mjs";
 import { redirects as sajuRedirects, assetRoutes as sajuRoutes } from "./saju/routes.mjs";
 import { redirects as infoRedirects, assetRoutes as infoRoutes } from "./info/routes.mjs";
-import { redirects as animalRedirects, assetRoutes as animalRoutes } from "./animal/routes.mjs";
 import { redirects as systemRedirects, assetRoutes as systemRoutes } from "./system/routes.mjs";
 
 export const redirects = new Map([
@@ -14,7 +13,6 @@ export const redirects = new Map([
   ...lottoRedirects,
   ...sajuRedirects,
   ...infoRedirects,
-  ...animalRedirects,
   ...systemRedirects,
 ]);
 
@@ -25,6 +23,5 @@ export const assetRoutes = new Map([
   ...lottoRoutes,
   ...sajuRoutes,
   ...infoRoutes,
-  ...animalRoutes,
   ...systemRoutes,
 ]);

@@ -13,7 +13,6 @@ export function renderFooter(variant) {
           <div>
             <strong>도구</strong>
             <a href="/lotto">로또 번호 추첨</a>
-            <a href="/animal-test">동물상 테스트</a>
           </div>
           <div>
             <strong>콘텐츠</strong>

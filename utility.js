@@ -97,6 +97,26 @@ if (percentForm) {
   });
 }
 
+const percentRatioForm = document.getElementById("percent-ratio-form");
+if (percentRatioForm) {
+  percentRatioForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const part = Number(document.getElementById("percent-part").value);
+    const total = Number(document.getElementById("percent-total").value);
+    const output = document.getElementById("percent-ratio-output");
+
+    if (total <= 0) {
+      output.textContent = "기준 숫자(B)는 0보다 커야 합니다.";
+      return;
+    }
+
+    const percent = (part / total) * 100;
+    output.textContent =
+      `${part.toLocaleString("ko-KR")}은(는) ${total.toLocaleString("ko-KR")}의 ` +
+      `${percent.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}%입니다.`;
+  });
+}
+
 const dateForm = document.getElementById("date-form");
 if (dateForm) {
   dateForm.addEventListener("submit", (event) => {

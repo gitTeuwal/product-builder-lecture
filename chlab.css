@@ -760,6 +760,24 @@ h1 {
   gap: 18px;
 }
 
+.main-card-group + .main-card-group {
+  margin-top: 64px;
+}
+
+.main-card-group-heading {
+  margin-bottom: 22px;
+}
+
+.main-card-group-heading .section-kicker {
+  margin-bottom: 8px;
+}
+
+.main-card-group-heading h3 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -1px;
+}
+
 .main-card {
   display: flex;
   min-height: 292px;

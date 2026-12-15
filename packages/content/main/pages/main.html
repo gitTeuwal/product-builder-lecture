@@ -45,7 +45,12 @@
           <p>카드를 클릭하면 해당 화면으로 이동합니다.</p>
         </div>
 
-        <div class="main-card-grid">
+        <div class="main-card-group" aria-labelledby="usable-content-heading">
+          <div class="main-card-group-heading">
+            <p class="section-kicker">바로 이용하기</p>
+            <h3 id="usable-content-heading">실제로 이용할 수 있는 콘텐츠</h3>
+          </div>
+          <div class="main-card-grid">
           <a class="main-card main-card-featured" href="/tools/ai-prompt">
             <span class="main-card-icon" aria-hidden="true">AI</span>
             <span class="main-card-category">AI · 생산성</span>
@@ -101,15 +106,31 @@
             <p>생년월일과 태어난 시간을 입력해 간단한 사주 성향을 확인합니다.</p>
             <span class="main-card-link">콘텐츠 열기 →</span>
           </a>
+          </div>
+        </div>
 
-          <a class="main-card" href="/animal-test">
-            <span class="main-card-icon" aria-hidden="true">AI</span>
-            <span class="main-card-category">생활 · 테스트</span>
-            <strong>동물상 테스트</strong>
-            <p>사진이나 카메라로 강아지상과 고양이상을 확인합니다.</p>
-            <span class="main-card-link">테스트 시작 →</span>
+        <div class="main-card-group" aria-labelledby="intro-content-heading">
+          <div class="main-card-group-heading">
+            <p class="section-kicker">서비스 소개</p>
+            <h3 id="intro-content-heading">소개</h3>
+          </div>
+          <div class="main-card-grid">
+          <a class="main-card" href="/about">
+            <span class="main-card-icon" aria-hidden="true">CH</span>
+            <span class="main-card-category">서비스 안내</span>
+            <strong>CH LAB 소개</strong>
+            <p>서비스 목적, 운영 원칙과 사용자 중심 개발 방향을 소개합니다.</p>
+            <span class="main-card-link">소개 보기 →</span>
           </a>
+          </div>
+        </div>
 
+        <div class="main-card-group" aria-labelledby="guide-content-heading">
+          <div class="main-card-group-heading">
+            <p class="section-kicker">알아두기</p>
+            <h3 id="guide-content-heading">안내 콘텐츠</h3>
+          </div>
+          <div class="main-card-grid">
           <a class="main-card" href="/lotto/probability">
             <span class="main-card-icon" aria-hidden="true">%</span>
             <span class="main-card-category">확률 가이드</span>
@@ -141,15 +162,9 @@
             <p>번호 추첨, 기록 보관, 당첨 확률에 대한 질문을 답합니다.</p>
             <span class="main-card-link">FAQ 보기 →</span>
           </a>
-
-          <a class="main-card" href="/about">
-            <span class="main-card-icon" aria-hidden="true">CH</span>
-            <span class="main-card-category">서비스 안내</span>
-            <strong>CH LAB 소개</strong>
-            <p>서비스 목적, 운영 원칙과 사용자 중심 개발 방향을 소개합니다.</p>
-            <span class="main-card-link">소개 보기 →</span>
-          </a>
+          </div>
         </div>
+
       </section>
 
       <section class="main-trust-section" aria-labelledby="trust-heading">
