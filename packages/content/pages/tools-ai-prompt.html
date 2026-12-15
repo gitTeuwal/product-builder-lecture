@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="목적과 말투를 선택하거나 직접 입력해 AI 프롬프트를 만드는 무료 도구입니다."
+    />
+    <title>AI 프롬프트 제작기 · CH LAB</title>
+    <link rel="canonical" href="https://chlab.dev/tools/ai-prompt" />
+    <link rel="stylesheet" href="../chlab.css" />
+  </head>
+  <body>
+    <main id="main-content">
+      <section class="utility-hero">
+        <p class="eyebrow">AI 생산성</p>
+        <h1>AI 프롬프트 제작기</h1>
+        <p>목적과 말투를 선택하거나 직접 입력해 바로 사용할 수 있는 요청 문장을 만듭니다.</p>
+      </section>
+
+      <nav class="utility-nav" aria-label="도구 목록">
+        <a href="/tools/ai-prompt" aria-current="page">AI 프롬프트</a>
+        <a href="/tools/text-count">글자수 세기</a>
+        <a href="/tools/percent">퍼센트 계산</a>
+        <a href="/tools/date-diff">날짜 차이</a>
+        <a href="/tools/password">비밀번호 생성</a>
+      </nav>
+
+      <section class="utility-panel" aria-labelledby="prompt-heading">
+        <div class="utility-panel-heading">
+          <p class="section-kicker">목적 · 주제 · 말투</p>
+          <h2 id="prompt-heading">요청 문장을 만들어 보세요</h2>
+          <p>선택한 값과 직접 입력한 값은 직접 입력값이 우선 적용됩니다.</p>
+        </div>
+        <form class="utility-form" id="prompt-form">
+          <label for="prompt-purpose">목적 선택</label>
+          <select id="prompt-purpose">
+            <option value="blog">블로그 글 작성</option>
+            <option value="social">SNS 게시물 작성</option>
+            <option value="study">학습 계획 만들기</option>
+            <option value="ad">홍보 문구 만들기</option>
+            <option value="resume">이력서 문장 다듬기</option>
+          </select>
+          <label for="prompt-purpose-custom">목적 직접 입력(선택)</label>
+          <input id="prompt-purpose-custom" type="text" placeholder="예: 고객 문의 답변 작성" />
+
+          <label for="prompt-topic">주제 또는 핵심 내용</label>
+          <input id="prompt-topic" type="text" placeholder="예: 2026년 직장인 생산성 도구" required />
+
+          <label for="prompt-audience">대상 독자</label>
+          <input id="prompt-audience" type="text" placeholder="예: 업무 효율을 높이고 싶은 직장인" />
+
+          <label for="prompt-tone">말투 선택</label>
+          <select id="prompt-tone">
+            <option value="친절하고 이해하기 쉬운">친절하고 이해하기 쉬운</option>
+            <option value="전문적이고 간결한">전문적이고 간결한</option>
+            <option value="활기차고 유쾌한">활기차고 유쾌한</option>
+            <option value="차분하고 신뢰감 있는">차분하고 신뢰감 있는</option>
+          </select>
+          <label for="prompt-tone-custom">말투 직접 입력(선택)</label>
+          <input id="prompt-tone-custom" type="text" placeholder="예: 격식 있고 따뜻한" />
+
+          <button class="button button-primary" type="submit">프롬프트 만들기</button>
+        </form>
+        <div class="utility-output">
+          <label for="prompt-output">생성된 프롬프트</label>
+          <textarea id="prompt-output" rows="10" readonly></textarea>
+          <button class="utility-copy" type="button" data-copy-target="prompt-output">복사하기</button>
+          <p class="utility-status" data-status-for="prompt-output" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <script src="../utility.js" defer></script>
+  </body>
+</html>

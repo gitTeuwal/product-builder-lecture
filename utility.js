@@ -42,56 +42,75 @@ const promptPurpose = {
   resume: "이력서 문장",
 };
 
-document.getElementById("prompt-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const purpose = document.getElementById("prompt-purpose").value;
-  const topic = document.getElementById("prompt-topic").value.trim();
-  const audience = document.getElementById("prompt-audience").value.trim();
-  const tone = document.getElementById("prompt-tone").value;
-  const audienceText = audience || "일반 독자";
-  const output = document.getElementById("prompt-output");
+const promptForm = document.getElementById("prompt-form");
+if (promptForm) {
+  promptForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const purposeSelect = document.getElementById("prompt-purpose");
+    const purposeCustom = document.getElementById("prompt-purpose-custom");
+    const topic = document.getElementById("prompt-topic").value.trim();
+    const audience = document.getElementById("prompt-audience").value.trim();
+    const toneSelect = document.getElementById("prompt-tone");
+    const toneCustom = document.getElementById("prompt-tone-custom");
+    const purpose =
+      purposeCustom.value.trim() ||
+      promptPurpose[purposeSelect.value] ||
+      purposeSelect.value;
+    const tone =
+      toneCustom.value.trim() || toneSelect.value;
+    const audienceText = audience || "일반 독자";
+    const output = document.getElementById("prompt-output");
 
-  output.value =
-    `${promptPurpose[purpose]}을 작성해 주세요.\n` +
-    `주제: ${topic}\n` +
-    `대상 독자: ${audienceText}\n` +
-    `말투: ${tone}\n` +
-    "핵심 정보를 정확하게 정리하고, 독자가 바로 행동할 수 있도록 단계별로 구성해 주세요.\n" +
-    "근거가 불확실한 내용은 추측하지 말고, 중요한 내용은 다시 확인하도록 안내해 주세요.";
-});
+    output.value =
+      `${purpose}을 작성해 주세요.\n` +
+      `주제: ${topic}\n` +
+      `대상 독자: ${audienceText}\n` +
+      `말투: ${tone}\n` +
+      "핵심 정보를 정확하게 정리하고, 독자가 바로 행동할 수 있도록 단계별로 구성해 주세요.\n" +
+      "근거가 불확실한 내용은 추측하지 말고, 중요한 내용은 다시 확인하도록 안내해 주세요.";
+  });
+}
 
 const textCountInput = document.getElementById("text-count-input");
-textCountInput.addEventListener("input", () => {
-  const text = textCountInput.value;
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
-  document.getElementById("character-count").textContent = String(text.length);
-  document.getElementById("word-count").textContent = String(words);
-  document.getElementById("line-count").textContent = String(lines);
-});
+if (textCountInput) {
+  textCountInput.addEventListener("input", () => {
+    const text = textCountInput.value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+    document.getElementById("character-count").textContent = String(text.length);
+    document.getElementById("word-count").textContent = String(words);
+    document.getElementById("line-count").textContent = String(lines);
+  });
+}
 
-document.getElementById("percent-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const base = Number(document.getElementById("percent-base").value);
-  const percent = Number(document.getElementById("percent-value").value);
-  const amount = base * (percent / 100);
-  const result = base + amount;
-  document.getElementById("percent-output").textContent =
-    `${base.toLocaleString("ko-KR")}의 ${percent.toLocaleString("ko-KR")}%는 ` +
-    `${amount.toLocaleString("ko-KR")}이며, 합계는 ${result.toLocaleString("ko-KR")}입니다.`;
-});
+const percentForm = document.getElementById("percent-form");
+if (percentForm) {
+  percentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const base = Number(document.getElementById("percent-base").value);
+    const percent = Number(document.getElementById("percent-value").value);
+    const amount = base * (percent / 100);
+    const result = base + amount;
+    document.getElementById("percent-output").textContent =
+      `${base.toLocaleString("ko-KR")}의 ${percent.toLocaleString("ko-KR")}%는 ` +
+      `${amount.toLocaleString("ko-KR")}이며, 합계는 ${result.toLocaleString("ko-KR")}입니다.`;
+  });
+}
 
-document.getElementById("date-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const start = document.getElementById("date-start").value;
-  const end = document.getElementById("date-end").value;
-  const startTime = Date.parse(`${start}T00:00:00Z`);
-  const endTime = Date.parse(`${end}T00:00:00Z`);
-  const dayDifference = Math.round((endTime - startTime) / 86400000);
-  const direction = dayDifference >= 0 ? "후" : "전";
-  document.getElementById("date-output").textContent =
-    `두 날짜는 ${Math.abs(dayDifference).toLocaleString("ko-KR")}일 ${direction}입니다.`;
-});
+const dateForm = document.getElementById("date-form");
+if (dateForm) {
+  dateForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const start = document.getElementById("date-start").value;
+    const end = document.getElementById("date-end").value;
+    const startTime = Date.parse(`${start}T00:00:00Z`);
+    const endTime = Date.parse(`${end}T00:00:00Z`);
+    const dayDifference = Math.round((endTime - startTime) / 86400000);
+    const direction = dayDifference >= 0 ? "후" : "전";
+    document.getElementById("date-output").textContent =
+      `두 날짜는 ${Math.abs(dayDifference).toLocaleString("ko-KR")}일 ${direction}입니다.`;
+  });
+}
 
 function randomIndex(length) {
   const limit = 4294967296 - (4294967296 % length);
@@ -111,37 +130,40 @@ function shuffleCharacters(characters) {
   return result.join("");
 }
 
-document.getElementById("password-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const length = Number(document.getElementById("password-length").value);
-  const includeNumbers = document.getElementById("include-numbers").checked;
-  const includeSymbols = document.getElementById("include-symbols").checked;
-  const lower = "abcdefghijkmnopqrstuvwxyz";
-  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-  const numbers = "23456789";
-  const symbols = "!@#$%&*?-_";
-  let characterSet = lower + upper;
-  let requiredCharacters = [
-    lower[randomIndex(lower.length)],
-    upper[randomIndex(upper.length)],
-  ];
+const passwordForm = document.getElementById("password-form");
+if (passwordForm) {
+  passwordForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const length = Number(document.getElementById("password-length").value);
+    const includeNumbers = document.getElementById("include-numbers").checked;
+    const includeSymbols = document.getElementById("include-symbols").checked;
+    const lower = "abcdefghijkmnopqrstuvwxyz";
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const numbers = "23456789";
+    const symbols = "!@#$%&*?-_";
+    let characterSet = lower + upper;
+    let requiredCharacters = [
+      lower[randomIndex(lower.length)],
+      upper[randomIndex(upper.length)],
+    ];
 
-  if (includeNumbers) {
-    characterSet += numbers;
-    requiredCharacters.push(numbers[randomIndex(numbers.length)]);
-  }
-  if (includeSymbols) {
-    characterSet += symbols;
-    requiredCharacters.push(symbols[randomIndex(symbols.length)]);
-  }
+    if (includeNumbers) {
+      characterSet += numbers;
+      requiredCharacters.push(numbers[randomIndex(numbers.length)]);
+    }
+    if (includeSymbols) {
+      characterSet += symbols;
+      requiredCharacters.push(symbols[randomIndex(symbols.length)]);
+    }
 
-  while (requiredCharacters.length < length) {
-    requiredCharacters.push(characterSet[randomIndex(characterSet.length)]);
-  }
+    while (requiredCharacters.length < length) {
+      requiredCharacters.push(characterSet[randomIndex(characterSet.length)]);
+    }
 
-  document.getElementById("password-output").value =
-    shuffleCharacters(requiredCharacters.slice(0, length));
-});
+    document.getElementById("password-output").value =
+      shuffleCharacters(requiredCharacters.slice(0, length));
+  });
+}
 
 document.querySelectorAll("[data-copy-target]").forEach((button) => {
   button.addEventListener("click", async () => {

@@ -6,203 +6,58 @@
     <meta name="theme-color" content="#0f172a" />
     <meta
       name="description"
-      content="AI 프롬프트, 글자수, 퍼센트, 날짜 차이, 비밀번호를 브라우저에서 바로 사용하는 무료 온라인 도구입니다."
+      content="AI 프롬프트, 글자수, 퍼센트, 날짜 차이, 비밀번호 생성 도구를 각각의 화면에서 사용하세요."
     />
     <title>무료 온라인 도구 키트 · CH LAB</title>
     <link rel="canonical" href="https://chlab.dev/tools" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:title" content="무료 온라인 도구 키트 · CH LAB" />
-    <meta
-      property="og:description"
-      content="업무, 학습, 생활에 필요한 온라인 도구를 한곳에서 사용하세요."
-    />
-    <meta property="og:url" content="https://chlab.dev/tools" />
-    <meta property="og:site_name" content="CH LAB" />
     <link rel="stylesheet" href="chlab.css" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "CH LAB 무료 온라인 도구 키트",
-        "url": "https://chlab.dev/tools",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "inLanguage": "ko"
-      }
-    </script>
   </head>
   <body>
     <main id="main-content">
       <section class="utility-hero">
         <p class="eyebrow">업무 · 학습 · 생활을 위한 무료 도구</p>
-        <h1>필요한 작업을 한곳에서 빠르게 해결하세요.</h1>
+        <h1>필요한 작업을 각 화면에서 빠르게 해결하세요.</h1>
         <p>
           AI 프롬프트 작성부터 글자수, 퍼센트, 날짜 차이, 비밀번호 생성까지
-          브라우저에서 바로 사용할 수 있습니다.
+          각 도구를 독립 화면에서 바로 사용할 수 있습니다.
         </p>
       </section>
 
-      <nav class="utility-nav" aria-label="도구 목록">
-        <a href="#ai-prompt">AI 프롬프트</a>
-        <a href="#text-count">글자수 세기</a>
-        <a href="#percent">퍼센트 계산</a>
-        <a href="#date-diff">날짜 차이</a>
-        <a href="#password">비밀번호 생성</a>
-      </nav>
-
-      <section class="utility-panel" id="ai-prompt" aria-labelledby="prompt-heading">
-        <div class="utility-panel-heading">
-          <p class="section-kicker">AI 생산성</p>
-          <h2 id="prompt-heading">AI 프롬프트 제작기</h2>
-          <p>목적, 주제, 대상 독자와 말투를 선택하면 바로 사용할 수 있는 프롬프트를 만듭니다.</p>
+      <section class="utility-content" aria-labelledby="tools-heading">
+        <p class="section-kicker">도구 목록</p>
+        <h2 id="tools-heading">사용할 도구를 선택하세요</h2>
+        <div class="utility-card-grid">
+          <a class="utility-card" href="/tools/ai-prompt">
+            <span class="utility-card-icon" aria-hidden="true">AI</span>
+            <strong>AI 프롬프트 제작기</strong>
+            <p>목적과 말투를 선택하거나 직접 입력해 요청 문장을 만듭니다.</p>
+            <span>도구 열기 →</span>
+          </a>
+          <a class="utility-card" href="/tools/text-count">
+            <span class="utility-card-icon" aria-hidden="true">Aa</span>
+            <strong>글자수 세기</strong>
+            <p>글자수, 단어수, 줄 수를 즉시 확인합니다.</p>
+            <span>도구 열기 →</span>
+          </a>
+          <a class="utility-card" href="/tools/percent">
+            <span class="utility-card-icon" aria-hidden="true">%</span>
+            <strong>퍼센트 계산기</strong>
+            <p>기준값과 퍼센트로 결과값과 합계를 계산합니다.</p>
+            <span>도구 열기 →</span>
+          </a>
+          <a class="utility-card" href="/tools/date-diff">
+            <span class="utility-card-icon" aria-hidden="true">D</span>
+            <strong>날짜 차이 계산기</strong>
+            <p>두 날짜 사이의 일수와 앞뒤 관계를 확인합니다.</p>
+            <span>도구 열기 →</span>
+          </a>
+          <a class="utility-card" href="/tools/password">
+            <span class="utility-card-icon" aria-hidden="true">•••</span>
+            <strong>비밀번호 생성기</strong>
+            <p>길이와 구성 조건을 선택해 임의의 비밀번호를 만듭니다.</p>
+            <span>도구 열기 →</span>
+          </a>
         </div>
-        <form class="utility-form" id="prompt-form">
-          <label for="prompt-purpose">목적</label>
-          <select id="prompt-purpose">
-            <option value="blog">블로그 글 작성</option>
-            <option value="social">SNS 게시물 작성</option>
-            <option value="study">학습 계획 만들기</option>
-            <option value="ad">홍보 문구 만들기</option>
-            <option value="resume">이력서 문장 다듬기</option>
-          </select>
-          <label for="prompt-topic">주제 또는 핵심 내용</label>
-          <input id="prompt-topic" type="text" placeholder="예: 2026년 직장인 생산성 도구" required />
-          <label for="prompt-audience">대상 독자</label>
-          <input id="prompt-audience" type="text" placeholder="예: 업무 효율을 높이고 싶은 직장인" />
-          <label for="prompt-tone">말투</label>
-          <select id="prompt-tone">
-            <option value="친절하고 이해하기 쉬운">친절하고 이해하기 쉬운</option>
-            <option value="전문적이고 간결한">전문적이고 간결한</option>
-            <option value="활기차고 유쾌한">활기차고 유쾌한</option>
-            <option value="차분하고 신뢰감 있는">차분하고 신뢰감 있는</option>
-          </select>
-          <button class="button button-primary" type="submit">프롬프트 만들기</button>
-        </form>
-        <div class="utility-output">
-          <label for="prompt-output">생성된 프롬프트</label>
-          <textarea id="prompt-output" rows="9" readonly></textarea>
-          <button class="utility-copy" type="button" data-copy-target="prompt-output">복사하기</button>
-          <p class="utility-status" data-status-for="prompt-output" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <section class="utility-panel" id="text-count" aria-labelledby="text-count-heading">
-        <div class="utility-panel-heading">
-          <p class="section-kicker">콘텐츠 제작</p>
-          <h2 id="text-count-heading">글자수 세기</h2>
-          <p>블로그, SNS, 이력서, 보고서의 글자수와 단어수를 빠르게 확인합니다.</p>
-        </div>
-        <div class="utility-form">
-          <label for="text-count-input">텍스트 입력</label>
-          <textarea id="text-count-input" rows="8" placeholder="여기에 내용을 붙여넣으세요."></textarea>
-        </div>
-        <div class="utility-metrics" aria-live="polite">
-          <div><strong id="character-count">0</strong><span>글자</span></div>
-          <div><strong id="word-count">0</strong><span>단어</span></div>
-          <div><strong id="line-count">0</strong><span>줄</span></div>
-        </div>
-      </section>
-
-      <section class="utility-panel" id="percent" aria-labelledby="percent-heading">
-        <div class="utility-panel-heading">
-          <p class="section-kicker">학습 · 생활 계산</p>
-          <h2 id="percent-heading">퍼센트 계산기</h2>
-          <p>기준값과 퍼센트를 입력하면 결과값과 증가·감소 차이를 계산합니다.</p>
-        </div>
-        <form class="utility-form" id="percent-form">
-          <label for="percent-base">기준값</label>
-          <input id="percent-base" type="number" step="any" placeholder="예: 120000" required />
-          <label for="percent-value">퍼센트(%)</label>
-          <input id="percent-value" type="number" step="any" placeholder="예: 15" required />
-          <button class="button button-primary" type="submit">계산하기</button>
-        </form>
-        <div class="utility-output">
-          <label for="percent-output">계산 결과</label>
-          <output id="percent-output" for="percent-base percent-value">기준값과 퍼센트를 입력하세요.</output>
-        </div>
-      </section>
-
-      <section class="utility-panel" id="date-diff" aria-labelledby="date-heading">
-        <div class="utility-panel-heading">
-          <p class="section-kicker">일정 관리</p>
-          <h2 id="date-heading">날짜 차이 계산기</h2>
-          <p>두 날짜 사이의 일수를 계산하고 목표일까지 남은 날짜를 확인합니다.</p>
-        </div>
-        <form class="utility-form" id="date-form">
-          <label for="date-start">시작 날짜</label>
-          <input id="date-start" type="date" required />
-          <label for="date-end">종료 날짜</label>
-          <input id="date-end" type="date" required />
-          <button class="button button-primary" type="submit">날짜 차이 계산</button>
-        </form>
-        <div class="utility-output">
-          <label for="date-output">계산 결과</label>
-          <output id="date-output" for="date-start date-end">날짜를 입력하세요.</output>
-        </div>
-      </section>
-
-      <section class="utility-panel" id="password" aria-labelledby="password-heading">
-        <div class="utility-panel-heading">
-          <p class="section-kicker">디지털 프라이버시</p>
-          <h2 id="password-heading">비밀번호 생성기</h2>
-          <p>브라우저에서 임의의 비밀번호를 만들며 입력 정보는 서버로 전송하지 않습니다.</p>
-        </div>
-        <form class="utility-form" id="password-form">
-          <label for="password-length">길이</label>
-          <input id="password-length" type="number" min="8" max="64" value="16" required />
-          <label class="utility-checkbox">
-            <input id="include-numbers" type="checkbox" checked />
-            숫자 포함
-          </label>
-          <label class="utility-checkbox">
-            <input id="include-symbols" type="checkbox" checked />
-            특수문자 포함
-          </label>
-          <button class="button button-primary" type="submit">비밀번호 생성</button>
-        </form>
-        <div class="utility-output">
-          <label for="password-output">생성된 비밀번호</label>
-          <input id="password-output" type="text" readonly />
-          <button class="utility-copy" type="button" data-copy-target="password-output">복사하기</button>
-          <p class="utility-status" data-status-for="password-output" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <section class="utility-content" aria-labelledby="workflow-heading">
-        <p class="section-kicker">바쁜 일상에 맞춘 사용 흐름</p>
-        <h2 id="workflow-heading">하나의 브라우저에서 빠르게 작업하기</h2>
-        <div class="utility-content-grid">
-          <article>
-            <h3>AI 작업 준비</h3>
-            <p>AI 프롬프트 제작기로 목적과 독자를 정리한 뒤, 더 정확한 요청을 만들 수 있습니다.</p>
-          </article>
-          <article>
-            <h3>콘텐츠 길이 조정</h3>
-            <p>글자수 세기로 SNS, 블로그, 이력서와 보고서의 분량을 빠르게 점검합니다.</p>
-          </article>
-          <article>
-            <h3>정보 보호 우선</h3>
-            <p>모든 계산은 브라우저에서 처리하며 입력값을 서버로 보내지 않습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="utility-faq" aria-labelledby="faq-heading">
-        <p class="section-kicker">자주 묻는 질문</p>
-        <h2 id="faq-heading">도구 키트 이용 안내</h2>
-        <details>
-          <summary>입력한 정보는 저장되나요?</summary>
-          <p>도구의 계산과 생성은 브라우저에서 처리됩니다. 별도의 서버에 입력값을 저장하지 않습니다.</p>
-        </details>
-        <details>
-          <summary>AI 프롬프트 생성기는 외부 AI를 호출하나요?</summary>
-          <p>외부 AI를 호출하지 않고, 목적과 주제에 맞는 요청 문장을 브라우저에서 조합합니다.</p>
-        </details>
-        <details>
-          <summary>모바일에서도 사용할 수 있나요?</summary>
-          <p>모바일과 데스크톱에서 동일한 도구를 사용할 수 있도록 반응형으로 구성했습니다.</p>
-        </details>
       </section>
     </main>
     <script src="utility.js" defer></script>

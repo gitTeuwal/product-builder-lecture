@@ -18,6 +18,36 @@ export const pages = [
     footer: "chlab",
   },
   {
+    source: "packages/content/pages/tools-ai-prompt.html",
+    output: "tools/ai-prompt.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/tools-text-count.html",
+    output: "tools/text-count.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/tools-percent.html",
+    output: "tools/percent.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/tools-date-diff.html",
+    output: "tools/date-diff.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
+    source: "packages/content/pages/tools-password.html",
+    output: "tools/password.html",
+    header: "utility",
+    footer: "chlab",
+  },
+  {
     source: "packages/content/pages/lotto.html",
     output: "lotto.html",
     header: "lotto",
