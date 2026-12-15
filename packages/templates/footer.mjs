@@ -8,14 +8,16 @@ export function renderFooter(variant) {
               <span class="brand-mark" aria-hidden="true">CH</span>
               <span>LAB</span>
             </a>
-            <p>일상과 업무에 필요한 무료 온라인 도구를 제공합니다.</p>
-          </div>
-          <div>
-            <strong>도구</strong>
-            <a href="/lotto">로또 번호 추첨</a>
+            <p>일상과 업무에 필요한 무료 콘텐츠를 브라우저에서 바로 이용할 수 있습니다.</p>
           </div>
           <div>
             <strong>콘텐츠</strong>
+            <a href="/main">전체 콘텐츠 보기</a>
+            <a href="/tools">도구 키트</a>
+          </div>
+          <div>
+            <strong>안내</strong>
+            <a href="/lotto/probability">로또 확률 이해</a>
             <a href="/lotto/guide">로또 가이드</a>
             <a href="/lotto/faq">FAQ</a>
           </div>
