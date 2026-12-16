@@ -129,8 +129,64 @@ a {
 }
 
 .primary-nav a:hover,
-.primary-nav a[aria-current="page"] {
+.primary-nav a[aria-current="page"],
+.favorites-nav-toggle:hover {
   color: var(--accent);
+}
+
+.favorites-nav {
+  position: relative;
+}
+
+.favorites-nav-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.favorites-nav-toggle:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 4px;
+}
+
+.favorites-nav-list {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  width: min(280px, calc(100vw - 28px));
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.favorites-nav-list[hidden] {
+  display: none;
+}
+
+.favorites-nav-list a {
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.favorites-nav-list a:hover {
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.favorites-nav-list .list-empty {
+  padding: 8px;
 }
 
 .theme-toggle,
@@ -485,7 +541,7 @@ h1 {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
@@ -681,6 +737,23 @@ h1 {
   .primary-nav a {
     padding: 12px;
     border-radius: 10px;
+  }
+
+  .favorites-nav {
+    width: 100%;
+  }
+
+  .favorites-nav-toggle {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .favorites-nav-list {
+    position: static;
+    width: auto;
+    margin: 0 8px 8px;
+    box-shadow: none;
   }
 
   .hero {

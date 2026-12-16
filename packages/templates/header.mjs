@@ -60,6 +60,22 @@ export function renderHeader(variant) {
             <a href="#tool-search">도구 검색</a>
             <a href="#popular-tools">인기 도구</a>
             <a href="#guides">가이드</a>
+            <div class="favorites-nav">
+              <button
+                class="favorites-nav-toggle"
+                id="favorites-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="favorites-nav-list"
+              >
+                즐겨찾기
+              </button>
+              <div
+                class="favorites-nav-list"
+                id="favorites-nav-list"
+                hidden
+              ></div>
+            </div>
             <a href="/about">소개</a>
           </nav>
           <button

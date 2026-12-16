@@ -3,8 +3,9 @@ const searchInput = document.getElementById("tool-search-input");
 const categoryButtons = [...document.querySelectorAll("[data-category]")];
 const resultCount = document.getElementById("result-count");
 const emptyState = document.getElementById("empty-state");
-const favoriteList = document.getElementById("favorite-list");
 const recentList = document.getElementById("recent-list");
+const favoritesToggle = document.getElementById("favorites-toggle");
+const favoritesNavList = document.getElementById("favorites-nav-list");
 const themeToggle = document.getElementById("theme-toggle");
 const menuToggle = document.getElementById("menu-toggle");
 const primaryNav = document.getElementById("primary-nav");
@@ -18,7 +19,9 @@ const STORAGE_KEYS = {
 function readStringArray(key) {
   try {
     const value = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+    return Array.isArray(value)
+      ? value.filter((item) => typeof item === "string")
+      : [];
   } catch (error) {
     if (error instanceof SyntaxError) {
       localStorage.removeItem(key);
@@ -35,7 +38,10 @@ function writeStringArray(key, values) {
 function setTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
-  themeToggle.setAttribute("aria-label", isDark ? "화이트 모드로 전환" : "다크 모드로 전환");
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "화이트 모드로 전환" : "다크 모드로 전환",
+  );
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
 }
@@ -44,7 +50,8 @@ const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
 setTheme(savedTheme === "dark" ? "dark" : "light");
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   setTheme(nextTheme);
   localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
 });
@@ -102,10 +109,29 @@ function syncFavoriteButtons() {
 }
 
 function renderDashboard() {
-  renderLinkList(favoriteList, favorites, "아직 즐겨찾기한 도구가 없습니다.");
+  renderLinkList(
+    favoritesNavList,
+    favorites,
+    "아직 즐겨찾기한 콘텐츠가 없습니다.",
+  );
   renderLinkList(recentList, recent, "최근 사용한 도구가 없습니다.");
   syncFavoriteButtons();
 }
+
+function closeFavoritesMenu() {
+  favoritesToggle.setAttribute("aria-expanded", "false");
+  favoritesNavList.hidden = true;
+}
+
+favoritesToggle.addEventListener("click", () => {
+  const isExpanded = favoritesToggle.getAttribute("aria-expanded") === "true";
+  favoritesToggle.setAttribute("aria-expanded", String(!isExpanded));
+  favoritesNavList.hidden = isExpanded;
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeFavoritesMenu();
+});
 
 document.querySelectorAll("[data-favorite]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -120,6 +146,10 @@ document.querySelectorAll("[data-favorite]").forEach((button) => {
 });
 
 document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  if (!event.target.closest(".favorites-nav")) closeFavoritesMenu();
+
   const link = event.target.closest("[data-tool-link]");
   if (!link) return;
   const url = link.getAttribute("href");
@@ -140,7 +170,9 @@ function filterTools() {
       card.dataset.title,
       card.dataset.description,
       card.dataset.keywords,
-    ].join(" ").toLowerCase();
+    ]
+      .join(" ")
+      .toLowerCase();
     const matchesQuery = !query || searchable.includes(query);
     const visible = matchesCategory && matchesQuery;
     card.hidden = !visible;

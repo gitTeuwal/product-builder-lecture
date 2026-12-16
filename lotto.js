@@ -13,7 +13,7 @@ const lotteryTypes = {
   general: {
     label: "일반 로또",
     heading: "행운의 로또 번호",
-    hint: "1부터 45까지 중복 없는 6개를 무작위 순서로 뽑아요",
+    hint: "1부터 45까지 중복 없는 6개를 뽑아 크기 순서대로 보여드려요",
   },
   pension: {
     label: "연금복권 720+",
@@ -65,7 +65,7 @@ function drawGeneralNumbers() {
     ];
   }
 
-  return numbers.slice(0, 6);
+  return numbers.slice(0, 6).sort((a, b) => a - b);
 }
 
 function drawPensionNumbers() {
