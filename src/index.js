@@ -56,7 +56,7 @@ export default {
     const assetPath = assetRoutes.get(pathname) || pathname;
     const assetUrl = new URL(assetPath, requestUrl.origin);
     const assetRequest = new Request(assetUrl, request);
-    const response = await env.ASSETS.fetch(assetRequest);
+    let response = await env.ASSETS.fetch(assetRequest);
 
     if (pathname === "/404") {
       const headers = new Headers(response.headers);
