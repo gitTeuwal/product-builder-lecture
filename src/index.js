@@ -1,6 +1,116 @@
 import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 
 const NEWS_FEED_BASE = "https://news.google.com/rss";
+const OPENAI_SUMMARY_MODEL = "gpt-4o-mini";
+
+async function summarizeResponse(request, env) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return Response.json({ error: "요청 데이터를 읽을 수 없습니다." }, { status: 400 });
+  }
+
+  const text = typeof payload.text === "string" ? payload.text.trim() : "";
+  if (!text) {
+    return Response.json({ error: "요약할 글을 입력해 주세요." }, { status: 400 });
+  }
+  if (text.length > 20000) {
+    return Response.json({ error: "글은 최대 20,000자까지 입력할 수 있습니다." }, { status: 400 });
+  }
+  if (!env.OPENAI_API_KEY) {
+    return Response.json(
+      { error: "AI 요약 서비스가 아직 설정되지 않았습니다." },
+      { status: 503 },
+    );
+  }
+
+  try {
+    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: OPENAI_SUMMARY_MODEL,
+        temperature: 0.2,
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name: "text_summary",
+            strict: true,
+            schema: {
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                summary: { type: "string" },
+                keywords: {
+                  type: "array",
+                  items: { type: "string" },
+                  minItems: 3,
+                  maxItems: 8,
+                },
+              },
+              required: ["summary", "keywords"],
+            },
+          },
+        },
+        messages: [
+          {
+            role: "system",
+            content:
+              "사용자가 제공한 한국어 문서를 핵심만 정확하게 요약하세요. 원문에 없는 사실을 추가하지 말고, 요약은 5개 이내의 핵심 문장으로 작성하세요. 핵심 키워드는 3~8개를 한국어로 제공하세요.",
+          },
+          { role: "user", content: text },
+        ],
+      }),
+      signal: AbortSignal.timeout(30000),
+    });
+
+    if (!upstream.ok) {
+      const errorText = await upstream.text();
+      console.error("OpenAI summarize failed", upstream.status, errorText);
+      return Response.json(
+        { error: "AI 요약을 완료하지 못했습니다." },
+        { status: 502 },
+      );
+    }
+
+    const result = await upstream.json();
+    const content = result.choices?.[0]?.message?.content;
+    const parsed = typeof content === "string" ? JSON.parse(content) : content;
+    if (
+      typeof parsed?.summary !== "string" ||
+      !Array.isArray(parsed?.keywords)
+    ) {
+      throw new Error("Invalid OpenAI summary response");
+    }
+
+    return Response.json(
+      {
+        summary: parsed.summary.trim(),
+        keywords: parsed.keywords
+          .filter((keyword) => typeof keyword === "string")
+          .map((keyword) => keyword.trim())
+          .filter(Boolean)
+          .slice(0, 8),
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      },
+    );
+  } catch (error) {
+    console.error("Summarize request failed", error);
+    return Response.json(
+      { error: "AI 요약 서버에 연결하지 못했습니다." },
+      { status: 502 },
+    );
+  }
+}
 
 function decodeXml(value) {
   return value
@@ -110,6 +220,13 @@ export default {
   async fetch(request, env) {
     const requestUrl = new URL(request.url);
     const pathname = normalizePath(requestUrl.pathname);
+
+    if (pathname === "/api/summarize") {
+      if (request.method !== "POST") {
+        return Response.json({ error: "POST 요청만 지원합니다." }, { status: 405 });
+      }
+      return summarizeResponse(request, env);
+    }
 
     if (pathname === "/api/news") {
       if (request.method !== "GET") {

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import StaticPage from "./components/StaticPage";
 import NewsPage from "./pages/NewsPage";
+import TextSummaryPage from "./pages/TextSummaryPage";
 import { content as homeContent, sourceHtml as homeSource } from "./content/home";
 import { content as mainContent } from "./content/main";
 import { content as toolsContent } from "./content/tools";
@@ -49,6 +50,7 @@ function App() {
       <Route path="/terms" element={<StaticPage content={termsContent} header="chlab" footer="chlab" legacyScript="script" />} />
       <Route path="/animal-test" element={<StaticPage content={animalContent} sourceHtml={animalSource} header="chlab" footer="none" executeScripts />} />
       <Route path="/news" element={<NewsPage />} />
+      <Route path="/tools/text-summary" element={<TextSummaryPage />} />
       <Route path="/404" element={<StaticPage content={notFoundContent} header="chlab" footer="chlab" />} />
       <Route path="/index.html" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/404" replace />} />

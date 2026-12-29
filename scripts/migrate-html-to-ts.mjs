@@ -56,6 +56,7 @@ const newsCard = `
 `;
 
 const workTitles = new Set([
+  "긴 글 핵심 요약",
   "AI 프롬프트 제작기",
   "글자수 세기",
   "퍼센트 계산기",
@@ -123,7 +124,7 @@ for (const [source, name] of mappings) {
     );
     content = content.replace(
       /(<p id="result-count"[^>]*>)[^<]*(<\/p>)/,
-      "$19개 콘텐츠$2",
+      "$1" + "10개 콘텐츠" + "$2",
     );
     content = content.replace(
       /<button type="button" data-category="content"[^>]*>콘텐츠<\/button>/,

@@ -1284,8 +1284,57 @@ h1 {
     text-align: center;
   }
 
+.summary-panel {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+.summary-count {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+  }
+
+.summary-results {
+    width: min(100% - 40px, 1120px);
+    margin: 0 auto 72px;
+    padding: 34px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+  }
+
+.summary-results-heading h2 {
+    margin: 0 0 22px;
+  }
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+.keyword-list span {
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+.summary-output {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    line-height: 1.85;
+    white-space: pre-wrap;
+  }
+
 @media (max-width: 720px) {
   .news-panel,
+  .summary-panel,
   .news-list {
       grid-template-columns: 1fr;
     }
