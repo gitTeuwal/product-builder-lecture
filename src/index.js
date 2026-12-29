@@ -38,10 +38,19 @@ async function newsResponse(requestUrl) {
     return Response.json({ error: "검색어는 80자 이내로 입력해 주세요." }, { status: 400 });
   }
 
-  const feedUrl = new URL(NEWS_FEED_BASE);
-  if (query) {
-    feedUrl.searchParams.set("q", query);
+  const cacheKey = new Request(
+    new URL(`/api/news-cache?q=${encodeURIComponent(query)}`, requestUrl.origin),
+  );
+  const cache = globalThis.caches?.default;
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
   }
+
+  const feedUrl = new URL(NEWS_FEED_BASE);
+  const searchQuery = query || "한국";
+  feedUrl.pathname = "/rss/search";
+  feedUrl.searchParams.set("q", searchQuery);
   feedUrl.searchParams.set("hl", "ko");
   feedUrl.searchParams.set("gl", "KR");
   feedUrl.searchParams.set("ceid", "KR:ko");
@@ -49,21 +58,26 @@ async function newsResponse(requestUrl) {
   try {
     const upstream = await fetch(feedUrl.toString(), {
       headers: { "User-Agent": "CHLAB-News-Content/1.0" },
+      signal: AbortSignal.timeout(8000),
     });
     if (!upstream.ok) {
       return Response.json({ error: "뉴스 정보를 불러오지 못했습니다." }, { status: 502 });
     }
 
     const items = parseNewsFeed(await upstream.text());
-    return Response.json(
-      { items, query, source: "Google News RSS" },
+    const response = Response.json(
+      { items, query: searchQuery, source: "Google News RSS" },
       {
         headers: {
-          "Cache-Control": "public, max-age=300",
+          "Cache-Control": "public, max-age=300, s-maxage=300",
           "X-Content-Type-Options": "nosniff",
         },
       },
     );
+    if (cache) {
+      await cache.put(cacheKey, response.clone());
+    }
+    return response;
   } catch {
     return Response.json({ error: "뉴스 서버에 연결하지 못했습니다." }, { status: 502 });
   }

@@ -37,7 +37,7 @@ function NewsPage() {
       setStatus(
         searchQuery
           ? `"${searchQuery}" 검색 결과 ${(data.items || []).length}건을 불러왔습니다.`
-          : "오늘의 주요 뉴스 목록을 불러왔습니다.",
+          : "최근 한국 뉴스 목록을 불러왔습니다.",
       );
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "뉴스를 불러오지 못했습니다.");
@@ -63,7 +63,7 @@ function NewsPage() {
           <div className="utility-panel-heading">
             <p className="section-kicker">Google News RSS</p>
             <h2 id="news-heading">뉴스 검색</h2>
-            <p>검색어는 Google News RSS의 키워드 조건으로 전달됩니다. 한국어 또는 영어 키워드로 검색하며, 최대 80자까지 입력할 수 있습니다.</p>
+            <p>검색어는 Google News RSS의 키워드 조건으로 전달됩니다. 한국어 또는 영어 키워드로 검색하며, 최대 80자까지 입력할 수 있습니다. 검색어가 없으면 최근 한국 뉴스를 조회합니다.</p>
             <button className="button" type="button" disabled={loading} onClick={() => { setQuery(""); void loadNews(); }}>오늘의 주요 뉴스 보기</button>
           </div>
           <form className="utility-form" onSubmit={(event) => { event.preventDefault(); void loadNews(query.trim()); }}>
