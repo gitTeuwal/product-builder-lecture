@@ -1,5 +1,74 @@
 import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 
+const NEWS_FEED_BASE = "https://news.google.com/rss";
+
+function decodeXml(value) {
+  return value
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+}
+
+function extractTag(xml, tag) {
+  const match = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "i"));
+  return match ? decodeXml(match[1]) : "";
+}
+
+function parseNewsFeed(xml) {
+  const items = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)];
+  return items.slice(0, 20).map((match) => {
+    const item = match[1];
+    const sourceMatch = item.match(/<source(?:\s[^>]*)?>([\s\S]*?)<\/source>/i);
+    return {
+      title: extractTag(item, "title"),
+      link: extractTag(item, "link"),
+      publishedAt: extractTag(item, "pubDate"),
+      source: sourceMatch ? decodeXml(sourceMatch[1]) : "",
+    };
+  }).filter((item) => item.title && item.link);
+}
+
+async function newsResponse(requestUrl) {
+  const query = (requestUrl.searchParams.get("q") || "").trim();
+  if (query.length > 80) {
+    return Response.json({ error: "검색어는 80자 이내로 입력해 주세요." }, { status: 400 });
+  }
+
+  const feedUrl = new URL(NEWS_FEED_BASE);
+  if (query) {
+    feedUrl.searchParams.set("q", query);
+  }
+  feedUrl.searchParams.set("hl", "ko");
+  feedUrl.searchParams.set("gl", "KR");
+  feedUrl.searchParams.set("ceid", "KR:ko");
+
+  try {
+    const upstream = await fetch(feedUrl.toString(), {
+      headers: { "User-Agent": "CHLAB-News-Content/1.0" },
+    });
+    if (!upstream.ok) {
+      return Response.json({ error: "뉴스 정보를 불러오지 못했습니다." }, { status: 502 });
+    }
+
+    const items = parseNewsFeed(await upstream.text());
+    return Response.json(
+      { items, query, source: "Google News RSS" },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=300",
+          "X-Content-Type-Options": "nosniff",
+        },
+      },
+    );
+  } catch {
+    return Response.json({ error: "뉴스 서버에 연결하지 못했습니다." }, { status: 502 });
+  }
+}
+
 function normalizePath(pathname) {
   if (pathname === "/") return pathname;
   return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
@@ -27,6 +96,14 @@ export default {
   async fetch(request, env) {
     const requestUrl = new URL(request.url);
     const pathname = normalizePath(requestUrl.pathname);
+
+    if (pathname === "/api/news") {
+      if (request.method !== "GET") {
+        return Response.json({ error: "GET 요청만 지원합니다." }, { status: 405 });
+      }
+      return newsResponse(requestUrl);
+    }
+
     const redirect = redirects.get(pathname);
 
     if (redirect) {
@@ -36,7 +113,12 @@ export default {
     const assetPath = assetRoutes.get(pathname) || pathname;
     const assetUrl = new URL(assetPath, requestUrl.origin);
     const assetRequest = new Request(assetUrl, request);
-    const response = await env.ASSETS.fetch(assetRequest);
+    let response = await env.ASSETS.fetch(assetRequest);
+
+    if (response.status === 404 && !pathname.split("/").pop().includes(".")) {
+      const indexRequest = new Request(new URL("/index.html", requestUrl.origin), request);
+      response = await env.ASSETS.fetch(indexRequest);
+    }
 
     if (pathname === "/404") {
       const headers = new Headers(response.headers);

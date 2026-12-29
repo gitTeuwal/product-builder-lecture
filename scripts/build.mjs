@@ -77,6 +77,7 @@ async function copyStaticAssets() {
     "saju.js",
     "style.css",
     "utility.js",
+    "news.js",
     "ads.txt",
     "robots.txt",
     "sitemap.xml",

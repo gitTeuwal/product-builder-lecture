@@ -6,6 +6,7 @@ import { redirects as sajuRedirects, assetRoutes as sajuRoutes } from "./saju/ro
 import { redirects as ageRedirects, assetRoutes as ageRoutes } from "./age/routes.mjs";
 import { redirects as infoRedirects, assetRoutes as infoRoutes } from "./info/routes.mjs";
 import { redirects as systemRedirects, assetRoutes as systemRoutes } from "./system/routes.mjs";
+import { redirects as newsRedirects, assetRoutes as newsRoutes } from "./news/routes.mjs";
 
 export const redirects = new Map([
   ...homeRedirects,
@@ -16,6 +17,7 @@ export const redirects = new Map([
   ...ageRedirects,
   ...infoRedirects,
   ...systemRedirects,
+  ...newsRedirects,
 ]);
 
 export const assetRoutes = new Map([
@@ -27,4 +29,5 @@ export const assetRoutes = new Map([
   ...ageRoutes,
   ...infoRoutes,
   ...systemRoutes,
+  ...newsRoutes,
 ]);

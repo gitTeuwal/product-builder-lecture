@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="키워드를 입력해 Google News RSS에서 최신 뉴스 정보를 확인하는 콘텐츠입니다."
+    />
+    <title>뉴스 정보 조회 · CH LAB</title>
+    <link rel="canonical" href="https://chlab.dev/news" />
+    <link rel="stylesheet" href="chlab.css" />
+  </head>
+  <body>
+    <main id="main-content">
+      <section class="utility-hero">
+        <p class="eyebrow">최신 정보 · 키워드 검색</p>
+        <h1>뉴스 정보를 빠르게 찾아보세요</h1>
+        <p>
+          관심 있는 키워드로 최신 뉴스 목록을 검색하거나, 주요 뉴스의 최근 헤드라인을 확인할 수 있습니다.
+        </p>
+      </section>
+
+      <section class="utility-panel news-panel" aria-labelledby="news-heading">
+        <div class="utility-panel-heading">
+          <p class="section-kicker">Google News RSS</p>
+          <h2 id="news-heading">뉴스 검색</h2>
+          <p>
+            검색 결과는 외부 뉴스 제공처의 최신 목록입니다. 기사 내용이나 진위를 확인하려면 원문을 열어보세요.
+          </p>
+          <button class="button" id="news-top-stories" type="button">오늘의 주요 뉴스 보기</button>
+        </div>
+        <form class="utility-form" id="news-search-form">
+          <label for="news-query">검색어</label>
+          <input
+            id="news-query"
+            name="q"
+            type="search"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="예: 인공지능, 경제, 스포츠"
+          />
+          <button class="button" type="submit">뉴스 검색</button>
+          <p class="utility-status" id="news-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="news-results" aria-labelledby="news-results-heading">
+        <div class="news-results-heading">
+          <div>
+            <p class="section-kicker">검색 결과</p>
+            <h2 id="news-results-heading">최근 뉴스</h2>
+          </div>
+          <span id="news-result-count"></span>
+        </div>
+        <div id="news-list" class="news-list" aria-live="polite"></div>
+      </section>
+    </main>
+    <script src="news.js" defer></script>
+  </body>
+</html>
