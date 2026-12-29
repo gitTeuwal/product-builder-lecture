@@ -1,7 +1,7 @@
 import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 
 const NEWS_FEED_BASE = "https://news.google.com/rss";
-const OPENAI_SUMMARY_MODEL = "gpt-4o-mini";
+const OPENAI_SUMMARY_MODEL = "gpt-6.3-astra";
 
 async function summarizeResponse(request, env) {
   let payload;
@@ -26,7 +26,7 @@ async function summarizeResponse(request, env) {
   }
 
   try {
-    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
+    const upstream = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${env.OPENAI_API_KEY}`,
@@ -34,10 +34,21 @@ async function summarizeResponse(request, env) {
       },
       body: JSON.stringify({
         model: OPENAI_SUMMARY_MODEL,
-        temperature: 0.2,
-        response_format: {
-          type: "json_schema",
-          json_schema: {
+        instructions:
+          "사용자가 제공한 한국어 문서를 핵심만 정확하게 요약하세요. 원문에 없는 사실을 추가하지 말고, 요약은 5개 이내의 핵심 문장으로 작성하세요. 핵심 키워드는 3~8개를 한국어로 제공하세요.",
+        input: [
+          {
+            role: "developer",
+            content: [{ type: "input_text", text: "긴 글을 이해하기 쉽게 핵심 요약하고 핵심 키워드를 추출하세요." }],
+          },
+          {
+            role: "user",
+            content: [{ type: "input_text", text }],
+          },
+        ],
+        text: {
+          format: {
+            type: "json_schema",
             name: "text_summary",
             strict: true,
             schema: {
@@ -56,14 +67,9 @@ async function summarizeResponse(request, env) {
             },
           },
         },
-        messages: [
-          {
-            role: "system",
-            content:
-              "사용자가 제공한 한국어 문서를 핵심만 정확하게 요약하세요. 원문에 없는 사실을 추가하지 말고, 요약은 5개 이내의 핵심 문장으로 작성하세요. 핵심 키워드는 3~8개를 한국어로 제공하세요.",
-          },
-          { role: "user", content: text },
-        ],
+        reasoning: { effort: "medium", summary: "auto" },
+        tools: [],
+        store: false,
       }),
       signal: AbortSignal.timeout(30000),
     });
@@ -78,7 +84,11 @@ async function summarizeResponse(request, env) {
     }
 
     const result = await upstream.json();
-    const content = result.choices?.[0]?.message?.content;
+    const content =
+      result.output_text ||
+      result.output?.find((item) => item.type === "message")?.content?.find(
+        (item) => item.type === "output_text",
+      )?.text;
     const parsed = typeof content === "string" ? JSON.parse(content) : content;
     if (
       typeof parsed?.summary !== "string" ||
