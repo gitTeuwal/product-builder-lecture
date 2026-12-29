@@ -1,7 +1,7 @@
 import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 
 const NEWS_FEED_BASE = "https://news.google.com/rss";
-const OPENAI_SUMMARY_MODEL = "gpt-6.3-astra";
+const OPENAI_SUMMARY_MODEL = "gpt-4o-mini";
 
 async function summarizeResponse(request, env) {
   let payload;
