@@ -3,6 +3,20 @@ import { redirects, assetRoutes } from "../packages/content/routes.mjs";
 const NEWS_FEED_BASE = "https://news.google.com/rss";
 const OPENAI_SUMMARY_MODEL = "gpt-4o-mini";
 
+function repairMojibake(value) {
+  if (![...value].every((character) => character.charCodeAt(0) <= 255)) {
+    return value;
+  }
+  try {
+    const encoded = [...value]
+      .map((character) => `%${character.charCodeAt(0).toString(16).padStart(2, "0")}`)
+      .join("");
+    return decodeURIComponent(encoded);
+  } catch {
+    return value;
+  }
+}
+
 async function summarizeResponse(request, env) {
   let payload;
   try {
@@ -18,18 +32,28 @@ async function summarizeResponse(request, env) {
   if (text.length > 20000) {
     return Response.json({ error: "글은 최대 20,000자까지 입력할 수 있습니다." }, { status: 400 });
   }
-  if (!env.OPENAI_API_KEY) {
+  const apiKey = env.OPENAI_API_KEY?.trim();
+  if (!apiKey) {
     return Response.json(
       { error: "AI 요약 서비스가 아직 설정되지 않았습니다." },
       { status: 503 },
     );
   }
 
+  const keyHashBuffer = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(apiKey),
+  );
+  const keyFingerprint = [...new Uint8Array(keyHashBuffer)]
+    .slice(0, 6)
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+
   try {
     const upstream = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -39,37 +63,19 @@ async function summarizeResponse(request, env) {
         input: [
           {
             role: "developer",
-            content: [{ type: "input_text", text: "긴 글을 이해하기 쉽게 핵심 요약하고 핵심 키워드를 추출하세요." }],
+            content: [
+              {
+                type: "input_text",
+                text: "다음 형식의 JSON만 응답하세요: {\"summary\":\"요약\",\"keywords\":[\"키워드\"]}",
+              },
+            ],
           },
           {
             role: "user",
             content: [{ type: "input_text", text }],
           },
         ],
-        text: {
-          format: {
-            type: "json_schema",
-            name: "text_summary",
-            strict: true,
-            schema: {
-              type: "object",
-              additionalProperties: false,
-              properties: {
-                summary: { type: "string" },
-                keywords: {
-                  type: "array",
-                  items: { type: "string" },
-                  minItems: 3,
-                  maxItems: 8,
-                },
-              },
-              required: ["summary", "keywords"],
-            },
-          },
-        },
-        reasoning: { effort: "medium", summary: "auto" },
-        tools: [],
-        store: false,
+        text: { format: { type: "text" } },
       }),
       signal: AbortSignal.timeout(30000),
     });
@@ -77,19 +83,32 @@ async function summarizeResponse(request, env) {
     if (!upstream.ok) {
       const errorText = await upstream.text();
       console.error("OpenAI summarize failed", upstream.status, errorText);
+      let providerMessage = errorText.slice(0, 300);
+      try {
+        providerMessage = JSON.parse(errorText)?.error?.message || providerMessage;
+      } catch {}
       return Response.json(
-        { error: "AI 요약을 완료하지 못했습니다." },
+        {
+          error: "AI 요약을 완료하지 못했습니다.",
+          providerStatus: upstream.status,
+          providerStatusText: upstream.statusText,
+          providerMessage,
+          keyFingerprint,
+        },
         { status: 502 },
       );
     }
 
-    const result = await upstream.json();
+    const result = JSON.parse(await upstream.text());
     const content =
       result.output_text ||
-      result.output?.find((item) => item.type === "message")?.content?.find(
-        (item) => item.type === "output_text",
-      )?.text;
-    const parsed = typeof content === "string" ? JSON.parse(content) : content;
+      result.output
+        ?.find((item) => item.type === "message")
+        ?.content?.find((item) => item.type === "output_text")?.text;
+    const parsed =
+      typeof content === "string"
+        ? JSON.parse(repairMojibake(content))
+        : content;
     if (
       typeof parsed?.summary !== "string" ||
       !Array.isArray(parsed?.keywords)
@@ -99,16 +118,17 @@ async function summarizeResponse(request, env) {
 
     return Response.json(
       {
-        summary: parsed.summary.trim(),
+        summary: repairMojibake(parsed.summary.trim()),
         keywords: parsed.keywords
           .filter((keyword) => typeof keyword === "string")
-          .map((keyword) => keyword.trim())
+          .map((keyword) => repairMojibake(keyword.trim()))
           .filter(Boolean)
           .slice(0, 8),
       },
       {
         headers: {
           "Cache-Control": "no-store",
+          "Content-Type": "application/json; charset=utf-8",
           "X-Content-Type-Options": "nosniff",
         },
       },
