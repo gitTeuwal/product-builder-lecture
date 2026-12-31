@@ -78,7 +78,7 @@ async function copyStaticAssets() {
     "style.css",
     "utility.js",
     "news.js",
-    "ads.txt",
+    "Ads.txt",
     "robots.txt",
     "sitemap.xml",
   ];
